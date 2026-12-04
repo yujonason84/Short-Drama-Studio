@@ -39,7 +39,7 @@
                     keyframes: {
                         kenBurns: {
                             '0%': { transform: 'scale(1) translate(0, 0)' },
-                            '100%': { transform: 'scale(1.12) translate(-2%, -2%)' },
+                            '100%': { transform: 'scale(1.08) translate(-1%, -1%)' },
                         },
                         subtitlePop: {
                             '0%': { opacity: '0', transform: 'translateY(12px) scale(0.95)' },
@@ -56,9 +56,9 @@
         ::-webkit-scrollbar-track { background: #121216; }
         ::-webkit-scrollbar-thumb { background: #2e2e3d; border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: #9333ea; }
-        .film-vignette { background: radial-gradient(circle, rgba(0,0,0,0) 50%, rgba(0,0,0,0.75) 100%); }
+        .film-vignette { background: radial-gradient(circle, rgba(0,0,0,0) 45%, rgba(0,0,0,0.8) 100%); }
         .subtitle-stroke {
-            text-shadow: 0 2px 4px rgba(0,0,0,0.9), 0 0 12px rgba(0,0,0,0.8), -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.85), -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
         }
         .glass-panel {
             background: rgba(24, 24, 31, 0.85);
@@ -91,10 +91,10 @@
                             AI 短劇製作與劇本生成工作室
                         </h1>
                         <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-neon-purple/20 text-neon-purpleLight border border-neon-purple/40">
-                            Short Drama Studio
+                            人物短劇引擎
                         </span>
                     </div>
-                    <p class="text-xs text-gray-400">爆款微短劇 AI 編劇引擎 × 9:16 直屏動態分鏡預覽</p>
+                    <p class="text-xs text-gray-400">爆款微短劇 AI 編劇引擎 × 9:16 人物直屏動態預覽與渲染</p>
                 </div>
             </div>
 
@@ -210,15 +210,15 @@
 
             <button type="button" id="generateBtn" onclick="generateDramaScript()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-neon-purple via-purple-600 to-amber-500 hover:from-purple-500 hover:to-amber-400 text-white font-bold text-sm shadow-lg shadow-purple-600/30 hover:shadow-purple-500/50 transition-all transform active:scale-[0.98] flex items-center justify-center gap-2.5">
                 <i class="fa-solid fa-wand-magic-sparkles text-amber-200"></i>
-                <span>一鍵生成短劇劇本與分鏡</span>
+                <span>一鍵生成人物短劇與分鏡</span>
             </button>
 
             <div class="rounded-xl bg-studio-900/90 border border-white/5 p-3.5 text-xs text-gray-400 space-y-1.5">
                 <div class="font-semibold text-amber-400 flex items-center gap-1.5">
-                    <i class="fa-solid fa-bolt"></i> 短劇爆款法則提示
+                    <i class="fa-solid fa-user-astronaut"></i> 人物短劇演出提示
                 </div>
-                <p>• <strong class="text-gray-300">前 3 秒定生死</strong>：開局必須有強烈衝突、反轉或視覺衝擊。</p>
-                <p>• <strong class="text-gray-300">卡點斷章</strong>：每集結尾留在情緒最高點（懸念/打臉前夕）。</p>
+                <p>• 右側「核心角色設定」可自由切換每位角色的<strong class="text-gray-300">服裝造型與性別</strong>。</p>
+                <p>• 切換分鏡景別（特寫/中近景/全景）時，舞台人物與匯出影片會同步切換構圖。</p>
             </div>
         </section>
 
@@ -228,7 +228,7 @@
                 <div class="flex items-center justify-between border-b border-white/10 pb-3">
                     <h2 class="text-base font-bold text-white flex items-center gap-2">
                         <span class="w-2 h-5 rounded-full bg-amber-400"></span>
-                        劇本總綱與角色卡
+                        劇本總綱與人物角色卡
                     </h2>
                     <span id="genreBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30">
                         👑 霸道總裁
@@ -246,7 +246,12 @@
                 </div>
 
                 <div>
-                    <span class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5 block">核心角色設定</span>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">登場人物設定（可自訂造型與性別）</span>
+                        <button type="button" onclick="addCharacter()" class="text-[11px] px-2 py-0.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/35 text-purple-300 border border-purple-500/30 font-semibold transition">
+                            + 新增人物
+                        </button>
+                    </div>
                     <div id="characterList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
                 </div>
             </div>
@@ -301,16 +306,16 @@
             </div>
         </section>
 
-        <!-- COLUMN 3: 9:16 Vertical Simulator & Video Renderer -->
+        <!-- COLUMN 3: 9:16 Vertical Character Short Drama Simulator & Video Renderer -->
         <section class="lg:col-span-12 xl:col-span-4 glass-panel rounded-2xl p-5 shadow-xl flex flex-col items-center sticky top-20">
             <div class="w-full flex items-center justify-between border-b border-white/10 pb-3 mb-4">
                 <h2 class="text-base font-bold text-white flex items-center gap-2">
                     <span class="w-2 h-5 rounded-full bg-gradient-to-b from-neon-purple to-neon-amber"></span>
-                    9:16 直屏短劇模擬預覽器
+                    9:16 人物短劇模擬預覽
                 </h2>
                 <button type="button" id="audioToggleBtn" onclick="toggleAudioEngine()" class="px-2.5 py-1 rounded-lg bg-studio-800 hover:bg-studio-700 text-xs text-amber-300 border border-amber-500/30 flex items-center gap-1.5 transition">
                     <i id="audioIcon" class="fa-solid fa-volume-xmark"></i>
-                    <span id="audioLabel">音效: 靜音</span>
+                    <span id="audioLabel">配音/音效: 關</span>
                 </button>
             </div>
 
@@ -319,7 +324,11 @@
                 <div id="simBackdrop" class="absolute inset-0 bg-gradient-to-br from-purple-950 via-slate-900 to-amber-950 transition-all duration-1000 animate-ken-burns"></div>
                 <div id="simGlowOrb1" class="absolute -top-10 -left-10 w-48 h-48 rounded-full bg-purple-600/30 blur-3xl transition-all duration-700"></div>
                 <div id="simGlowOrb2" class="absolute bottom-16 -right-10 w-52 h-52 rounded-full bg-amber-500/25 blur-3xl transition-all duration-700"></div>
-                <div class="absolute inset-0 film-vignette pointer-events-none"></div>
+
+                <!-- Character Stage Canvas (Draws Crisp Stylized Actors + Scene Lighting) -->
+                <canvas id="simCharacterCanvas" width="360" height="640" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+                <div class="absolute inset-0 film-vignette pointer-events-none z-10"></div>
 
                 <div class="relative z-20 pt-3 px-4 flex items-center justify-between text-[11px] font-semibold text-white/90">
                     <span>9:41</span>
@@ -335,35 +344,32 @@
                 <div id="simProgressBars" class="relative z-20 px-3 pt-2 flex gap-1"></div>
 
                 <div class="relative z-20 px-3.5 pt-2 flex items-center justify-between">
-                    <div class="flex items-center gap-1.5 bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
+                    <div class="flex items-center gap-1.5 bg-black/55 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
                         <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
                         <span id="simEpisodeBadge" class="text-[11px] font-bold text-white">第 1 集</span>
                         <span class="text-white/40">|</span>
                         <span id="simShotType" class="text-[11px] font-semibold text-amber-300">特寫鏡頭</span>
                     </div>
-                    <div id="simSfxBadge" class="bg-purple-950/70 backdrop-blur-md px-2.5 py-1 rounded-full border border-purple-400/30 text-[10px] text-purple-200 flex items-center gap-1 max-w-[130px] truncate">
+                    <div id="simSfxBadge" class="bg-purple-950/75 backdrop-blur-md px-2.5 py-1 rounded-full border border-purple-400/30 text-[10px] text-purple-200 flex items-center gap-1 max-w-[125px] truncate">
                         <i class="fa-solid fa-music text-amber-400"></i>
                         <span id="simSfxText">緊張心跳聲</span>
                     </div>
                 </div>
 
-                <div class="relative z-20 flex-1 flex flex-col items-center justify-center px-5 text-center my-2">
-                    <div id="simMoodEmoji" class="text-5xl mb-3 drop-shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-transform duration-500">🎬</div>
-                    <div class="bg-black/45 backdrop-blur-sm border border-white/10 rounded-2xl p-3 max-w-full">
-                        <span class="text-[10px] uppercase tracking-widest text-amber-400/90 font-bold block mb-1">
-                            <i class="fa-solid fa-video mr-1"></i>畫面調度
-                        </span>
-                        <p id="simVisualDesc" class="text-xs text-gray-100 leading-relaxed"></p>
+                <!-- Compact Scene Caption Pill -->
+                <div class="relative z-20 flex-1 flex flex-col items-center justify-end px-4 pb-2 pointer-events-none">
+                    <div class="bg-black/45 backdrop-blur-sm border border-white/10 rounded-xl px-3 py-1.5 max-w-full text-center">
+                        <p id="simVisualDesc" class="text-[11px] text-gray-200 leading-snug line-clamp-2"></p>
                     </div>
                 </div>
 
-                <div class="relative z-20 px-3.5 pb-5 flex flex-col gap-3">
-                    <div id="simSubtitleContainer" class="min-h-[68px] flex flex-col items-center justify-end text-center px-2">
+                <div class="relative z-20 px-3.5 pb-5 flex flex-col gap-2.5">
+                    <div id="simSubtitleContainer" class="min-h-[64px] flex flex-col items-center justify-end text-center px-2">
                         <span id="simSpeakerTag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-500 text-black mb-1 shadow-md">蘇清顏</span>
                         <p id="simDialogueText" class="text-sm sm:text-base font-black text-white leading-snug subtitle-stroke animate-subtitle-pop"></p>
                     </div>
 
-                    <div class="flex items-end justify-between border-t border-white/10 pt-2.5">
+                    <div class="flex items-end justify-between border-t border-white/10 pt-2">
                         <div class="flex-1 pr-2">
                             <div id="simDramaTitle" class="text-xs font-bold text-white truncate">@爆款短劇工場</div>
                             <div class="text-[10px] text-gray-300 mt-0.5 flex items-center gap-1.5">
@@ -387,7 +393,7 @@
                     </button>
                     <button type="button" id="playPauseBtn" onclick="togglePlaySim()" class="flex-1 h-10 rounded-xl bg-gradient-to-r from-neon-purple to-amber-500 hover:opacity-95 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition">
                         <i id="playPauseIcon" class="fa-solid fa-play"></i>
-                        <span id="playPauseText">自動播放分鏡預覽</span>
+                        <span id="playPauseText">自動播放人物短劇</span>
                     </button>
                     <button type="button" onclick="nextShot()" class="w-10 h-10 rounded-xl bg-studio-800 hover:bg-studio-700 text-gray-200 flex items-center justify-center transition" title="下一鏡">
                         <i class="fa-solid fa-forward-step"></i>
@@ -400,12 +406,12 @@
                 </div>
             </div>
 
-            <!-- Single Clean 9:16 Video Render Card (No Duplicate IDs) -->
+            <!-- 9:16 Video Render Card -->
             <div id="videoRenderPanel" class="w-full max-w-[320px] mt-3 bg-studio-900/95 border border-purple-500/30 rounded-2xl p-3.5 flex flex-col gap-3 shadow-lg">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-white flex items-center gap-1.5">
                         <i class="fa-solid fa-video text-amber-400"></i>
-                        <span>9:16 影片渲染與匯出</span>
+                        <span>9:16 人物影片渲染與匯出</span>
                     </span>
                     <span id="renderSupportBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                         30 FPS 合成器就緒
@@ -444,7 +450,7 @@
 
                 <button type="button" id="renderVideoBtn" onclick="startVideoRenderWorkflow()" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-neon-purple hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2">
                     <i id="renderBtnIcon" class="fa-solid fa-clapperboard"></i>
-                    <span id="renderBtnText">渲染並下載直屏影片</span>
+                    <span id="renderBtnText">渲染並下載人物短劇影片</span>
                 </button>
 
                 <div id="renderProgressBox" class="hidden rounded-xl bg-studio-950/90 border border-white/10 p-2.5 space-y-2">
@@ -500,7 +506,7 @@
                 <div class="absolute inset-0 flex items-center justify-center text-xl">🎬</div>
             </div>
             <h3 class="text-lg font-bold text-white mb-1.5">AI 編劇室正在高速運轉...</h3>
-            <p id="loadingStatusText" class="text-xs text-gray-400 leading-relaxed">正在構思黃金前三秒衝突與分鏡...</p>
+            <p id="loadingStatusText" class="text-xs text-gray-400 leading-relaxed">正在構思人物衝突、角色造型與直屏分鏡...</p>
         </div>
     </div>
 
@@ -523,8 +529,10 @@
             genre: "霸道總裁",
             logline: "訂婚宴遭渣男背叛，落難千金隨手拉個外賣員領證，誰料他竟是掌控全球經濟命脈的隱世財閥繼承人！",
             characters: [
-                { name: "陸沉", role: "男主 · 隱世首富繼承人", desc: "表面穿著黃色外賣服低調送餐，實則冷峻霸氣、護妻狂魔。" },
-                { name: "蘇清顏", role: "女主 · 落難豪門千金", desc: "外柔內剛、絕不內耗，被退婚後果斷反擊，眼光毒辣。" }
+                { name: "陸沉", role: "男主 · 隱世首富繼承人", desc: "表面穿著外賣服低調送餐，實則冷峻霸氣、護妻狂魔。", gender: "male", outfit: "delivery" },
+                { name: "蘇清顏", role: "女主 · 落難豪門千金", desc: "外柔內剛、絕不內耗，被退婚後果斷反擊，眼光毒辣。", gender: "female", outfit: "gown" },
+                { name: "顧明軒", role: "反派 · 渣男未婚夫", desc: "勢利眼富二代，當眾退婚羞辱女主，最終自食惡果。", gender: "male", outfit: "villain" },
+                { name: "財閥大管家", role: "配角 · 家族大管家", desc: "忠心耿耿，帶領車隊現身揭曉男主首富身分。", gender: "male", outfit: "ceo_suit" }
             ],
             episodes: [
                 {
@@ -544,18 +552,18 @@
                     synopsis: "兩人剛領完結婚證，蘇家繼母就帶著惡毒妹妹上門搶奪別墅，陸沉一個眼神讓地產大亨親自前來清場。",
                     shots: [
                         { id: "s5", shotType: "近景 (CU)", mood: "💍", themeColor: "pink", visual: "陽光灑在民政局門口，兩本鮮紅的結婚證並排舉起，陸沉將粉鑽戴在蘇清顏指上。", speaker: "陸沉", dialogue: "陸太太，從今天起，天塌下來有我替你頂著。", sfx: "浪漫鋼琴旋律" },
-                        { id: "s6", shotType: "推鏡頭 (Dolly In)", mood: "😡", themeColor: "crimson", visual: "蘇家別墅門口，繼母指揮搬家公司把蘇清顏的行李往外扔，一臉得意囂張。", speaker: "繼母王梅", dialogue: "這棟別墅以後歸我女兒了，趕緊帶著你的窮鬼老公滾！", sfx: "緊張弦樂" },
-                        { id: "s7", shotType: "全景 (WS)", mood: "🚁", themeColor: "gold", visual: "三架私人直升機盤旋在別墅上空，地產界泰斗滿頭大汗跑來鞠躬。", speaker: "地產泰斗", dialogue: "誰敢動陸夫人一根汗毛？！整片半山別墅區剛被陸少全款買下送給夫人了！", sfx: "震撼反轉音效" }
+                        { id: "s6", shotType: "推鏡頭 (Dolly In)", mood: "😡", themeColor: "crimson", visual: "蘇家別墅門口，繼母指揮搬家公司把蘇清顏的行李往外扔，一臉得意囂張。", speaker: "顧明軒", dialogue: "聽說你嫁了個送外賣的窮酸鬼？趕緊帶著你的窮鬼老公滾！", sfx: "緊張弦樂" },
+                        { id: "s7", shotType: "全景 (WS)", mood: "🚁", themeColor: "gold", visual: "三架私人直升機盤旋在別墅上空，地產界泰斗滿頭大汗跑來鞠躬。", speaker: "財閥大管家", dialogue: "誰敢動陸夫人一根汗毛？！整片半山別墅區剛被陸少全款買下送給夫人了！", sfx: "震撼反轉音效" }
                     ]
                 },
                 {
                     epNumber: 3,
                     title: "第3集：頂級拍賣會打臉，馬甲徹底曝光",
-                    synopsis: "渣男與綠茶妹妹在拍賣會嘲笑蘇清顏，陸沉直接點天燈包場，當眾揭開千億繼承人身份。",
+                    synopsis: "渣男在拍賣會嘲笑蘇清顏，陸沉直接點天燈包場，當眾揭開千億繼承人身份。",
                     shots: [
-                        { id: "s8", shotType: "中景 (MS)", mood: "👗", themeColor: "purple", visual: "拍賣會現場，蘇清顏挽著換上高定西裝的陸沉步入紅毯，氣場全開。", speaker: "綠茶妹妹", dialogue: "這身西裝租一天不少錢吧？等會兒千萬別亂舉牌丟人現眼！", sfx: "宴會嘈雜聲突然安靜" },
+                        { id: "s8", shotType: "中景 (MS)", mood: "👗", themeColor: "purple", visual: "拍賣會現場，蘇清顏挽著換上高定西裝的陸沉步入紅毯，氣場全開。", speaker: "顧明軒", dialogue: "這身西裝租一天不少錢吧？等會兒千萬別亂舉牌丟人現眼！", sfx: "宴會嘈雜聲突然安靜" },
                         { id: "s9", shotType: "特寫鏡頭 (ECU)", mood: "💎", themeColor: "amber", visual: "拍賣師剛喊出壓軸項鍊起拍價一億，陸沉慢條斯理舉起黑金卡。", speaker: "陸沉", dialogue: "不用喊了，今晚全場所有拍品，我點天燈，全包了。", sfx: "霸氣重音" },
-                        { id: "s10", shotType: "環繞鏡頭 (360° Arc)", mood: "🥂", themeColor: "gold", visual: "大螢幕亮起全球財閥繼承人加冕直播，渣男癱軟在地。", speaker: "蘇清顏", dialogue: "陸先生，你到底還有多少驚喜是我不知道的？", sfx: "華麗高潮配樂" }
+                        { id: "s10", shotType: "全景 (WS)", mood: "🥂", themeColor: "gold", visual: "大螢幕亮起全球財閥繼承人加冕直播，渣男癱軟在地。", speaker: "蘇清顏", dialogue: "陸先生，你到底還有多少驚喜是我不知道的？", sfx: "華麗高潮配樂" }
                     ]
                 }
             ]
@@ -656,6 +664,215 @@
         }
 
         // ==========================================
+        // CHARACTER ACTOR CANVAS ENGINE (人物繪製引擎)
+        // ==========================================
+        function findCharacterProfile(speakerName) {
+            const chars = dramaData.characters || [];
+            let found = chars.find(c => speakerName && (c.name === speakerName || speakerName.includes(c.name) || c.name.includes(speakerName)));
+            if (found) return found;
+            const isFemale = /蘇|林|姐|妹|女|母|公主|妃|妻/.test(speakerName || '');
+            return {
+                name: speakerName || '主角',
+                gender: isFemale ? 'female' : 'male',
+                outfit: isFemale ? 'gown' : 'ceo_suit'
+            };
+        }
+
+        function drawActorOnCanvas(ctx, actor, x, y, scale, mood, isSpeaking) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(scale, scale);
+            if (!isSpeaking) ctx.globalAlpha = 0.65;
+
+            const isFemale = actor.gender === 'female';
+            const outfitColors = {
+                ceo_suit: { coat: '#1e293b', shirt: '#f8fafc', accent: '#f59e0b' },
+                delivery: { coat: '#eab308', shirt: '#18181b', accent: '#38bdf8' },
+                gown: { coat: '#f8fafc', shirt: '#fce7f3', accent: '#ec4899' },
+                villain: { coat: '#450a0a', shirt: '#1f2937', accent: '#ef4444' },
+                ancient: { coat: '#312e81', shirt: '#e0e7ff', accent: '#c084fc' }
+            };
+            const palette = outfitColors[actor.outfit] || outfitColors.ceo_suit;
+
+            // Aura glow behind speaker
+            if (isSpeaking) {
+                const aura = ctx.createRadialGradient(0, -100, 10, 0, -100, 160);
+                aura.addColorStop(0, 'rgba(168, 85, 247, 0.35)');
+                aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = aura;
+                ctx.beginPath();
+                ctx.arc(0, -100, 160, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Shoulders & Torso
+            ctx.fillStyle = palette.coat;
+            ctx.beginPath();
+            ctx.moveTo(-78, 130);
+            ctx.quadraticCurveTo(-82, -10, -32, -25);
+            ctx.lineTo(32, -25);
+            ctx.quadraticCurveTo(82, -10, 78, 130);
+            ctx.closePath();
+            ctx.fill();
+
+            // Inner shirt / V-neck / Dress neckline
+            ctx.fillStyle = palette.shirt;
+            ctx.beginPath();
+            ctx.moveTo(-24, -25);
+            ctx.lineTo(0, isFemale ? 35 : 55);
+            ctx.lineTo(24, -25);
+            ctx.closePath();
+            ctx.fill();
+
+            // Tie or Necklace accent
+            ctx.fillStyle = palette.accent;
+            if (isFemale) {
+                ctx.beginPath();
+                ctx.arc(0, 14, 5, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                ctx.beginPath();
+                ctx.moveTo(-5, -18);
+                ctx.lineTo(5, -18);
+                ctx.lineTo(7, 36);
+                ctx.lineTo(0, 48);
+                ctx.lineTo(-7, 36);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            // Neck
+            ctx.fillStyle = '#f3d2c1';
+            ctx.fillRect(-15, -52, 30, 32);
+
+            // Back hair for female
+            if (isFemale) {
+                ctx.fillStyle = '#1c1917';
+                ctx.beginPath();
+                ctx.ellipse(0, -82, 54, 62, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Head
+            ctx.fillStyle = '#fde2d2';
+            ctx.beginPath();
+            ctx.ellipse(0, -92, 42, 50, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Front Hair
+            ctx.fillStyle = actor.outfit === 'villain' ? '#292524' : '#18181b';
+            ctx.beginPath();
+            ctx.arc(0, -106, 44, Math.PI, 0);
+            if (isFemale) {
+                ctx.quadraticCurveTo(44, -75, 34, -65);
+                ctx.quadraticCurveTo(10, -100, -10, -96);
+                ctx.quadraticCurveTo(-36, -85, -42, -62);
+            } else {
+                ctx.lineTo(42, -88);
+                ctx.quadraticCurveTo(18, -112, -8, -96);
+                ctx.quadraticCurveTo(-30, -110, -44, -85);
+            }
+            ctx.closePath();
+            ctx.fill();
+
+            // Expressive Eyebrows & Eyes based on mood
+            const angry = /💔|😡|🔥|⚡/.test(mood || '');
+            const happy = /💍|🥂|💘|😏/.test(mood || '');
+
+            ctx.strokeStyle = '#18181b';
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+
+            // Left & Right Eyebrows
+            ctx.beginPath();
+            if (angry) {
+                ctx.moveTo(-24, -106); ctx.lineTo(-8, -100);
+                ctx.moveTo(24, -106); ctx.lineTo(8, -100);
+            } else {
+                ctx.moveTo(-24, -104); ctx.lineTo(-8, -106);
+                ctx.moveTo(24, -104); ctx.lineTo(8, -106);
+            }
+            ctx.stroke();
+
+            // Eyes
+            ctx.fillStyle = '#18181b';
+            ctx.beginPath();
+            ctx.ellipse(-15, -92, 4.5, 5.5, 0, 0, Math.PI * 2);
+            ctx.ellipse(15, -92, 4.5, 5.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Eye highlights
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(-16.5, -94, 1.6, 0, Math.PI * 2);
+            ctx.arc(13.5, -94, 1.6, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Mouth expression
+            ctx.strokeStyle = isFemale ? '#be185d' : '#7c2d12';
+            ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            if (happy) {
+                ctx.arc(0, -68, 9, 0.1 * Math.PI, 0.9 * Math.PI);
+            } else if (angry) {
+                ctx.moveTo(-9, -62);
+                ctx.quadraticCurveTo(0, -68, 9, -62);
+            } else {
+                ctx.moveTo(-8, -64);
+                ctx.lineTo(8, -64);
+            }
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawDramaSceneFrame(ctx, width, height, epNumber, shot) {
+            const colorMap = {
+                crimson: ['#4c0519', '#09090b'],
+                amber: ['#451a03', '#09090b'],
+                purple: ['#3b0764', '#09090b'],
+                gold: ['#422006', '#09090b'],
+                pink: ['#500724', '#09090b']
+            };
+            const colors = colorMap[shot.themeColor] || colorMap.purple;
+
+            // Cinematic Background
+            const grad = ctx.createLinearGradient(0, 0, width, height);
+            grad.addColorStop(0, colors[0]);
+            grad.addColorStop(1, colors[1]);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, width, height);
+
+            // Studio Chandelier / Spotlight beams
+            const spot = ctx.createRadialGradient(width * 0.5, height * 0.2, 10, width * 0.5, height * 0.45, width * 0.75);
+            spot.addColorStop(0, 'rgba(255, 215, 130, 0.22)');
+            spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = spot;
+            ctx.fillRect(0, 0, width, height);
+
+            const speakerActor = findCharacterProfile(shot.speaker);
+            const otherActor = (dramaData.characters || []).find(c => c.name !== speakerActor.name) || { name: '對手', gender: 'male', outfit: 'villain' };
+
+            const sType = shot.shotType || '';
+            const baseScale = width / 360;
+
+            if (sType.includes('全景') || sType.includes('WS')) {
+                // Two characters facing off
+                drawActorOnCanvas(ctx, otherActor, width * 0.28, height * 0.55, baseScale * 0.85, '', false);
+                drawActorOnCanvas(ctx, speakerActor, width * 0.70, height * 0.54, baseScale * 0.95, shot.mood, true);
+            } else if (sType.includes('過肩') || sType.includes('OTS')) {
+                drawActorOnCanvas(ctx, otherActor, width * 0.22, height * 0.65, baseScale * 1.15, '', false);
+                drawActorOnCanvas(ctx, speakerActor, width * 0.62, height * 0.52, baseScale * 1.1, shot.mood, true);
+            } else if (sType.includes('特寫') || sType.includes('ECU') || sType.includes('CU')) {
+                // Close-up on speaking actor
+                drawActorOnCanvas(ctx, speakerActor, width * 0.5, height * 0.58, baseScale * 1.45, shot.mood, true);
+            } else {
+                // Medium shot
+                drawActorOnCanvas(ctx, speakerActor, width * 0.5, height * 0.54, baseScale * 1.15, shot.mood, true);
+            }
+        }
+
+        // ==========================================
         // RENDER UI FUNCTIONS
         // ==========================================
         function renderAll() {
@@ -672,19 +889,50 @@
 
         function renderCharacters() {
             const list = document.getElementById('characterList');
+            const outfitOptions = [
+                { val: 'ceo_suit', label: '總裁西裝' },
+                { val: 'gown', label: '千金禮服' },
+                { val: 'delivery', label: '外賣制服' },
+                { val: 'villain', label: '反派深紅' },
+                { val: 'ancient', label: '古裝華服' }
+            ];
             list.innerHTML = (dramaData.characters || []).map((c, idx) => `
-                <div class="rounded-xl bg-studio-900/90 border border-white/10 p-3 space-y-1">
+                <div class="rounded-xl bg-studio-900/90 border border-white/10 p-3 space-y-1.5">
                     <div class="flex items-center justify-between gap-2">
                         <input type="text" value="${escapeHtml(c.name)}" oninput="updateCharacter(${idx}, 'name', this.value)" class="bg-transparent font-bold text-xs text-amber-300 outline-none w-24">
                         <span class="text-[10px] px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 truncate">${escapeHtml(c.role)}</span>
                     </div>
                     <input type="text" value="${escapeHtml(c.desc)}" oninput="updateCharacter(${idx}, 'desc', this.value)" class="w-full bg-transparent text-[11px] text-gray-300 outline-none">
+                    <div class="flex items-center gap-1.5 pt-1 border-t border-white/5">
+                        <select onchange="updateCharacter(${idx}, 'gender', this.value)" class="rounded-lg bg-studio-800 border border-white/10 text-[10px] text-gray-200 px-2 py-0.5 outline-none">
+                            <option value="male" ${c.gender !== 'female' ? 'selected' : ''}>男角</option>
+                            <option value="female" ${c.gender === 'female' ? 'selected' : ''}>女角</option>
+                        </select>
+                        <select onchange="updateCharacter(${idx}, 'outfit', this.value)" class="flex-1 rounded-lg bg-studio-800 border border-white/10 text-[10px] text-amber-200 px-2 py-0.5 outline-none">
+                            ${outfitOptions.map(o => `<option value="${o.val}" ${c.outfit === o.val ? 'selected' : ''}>${o.label}</option>`).join('')}
+                        </select>
+                    </div>
                 </div>
             `).join('');
         }
 
+        function addCharacter() {
+            dramaData.characters.push({
+                name: `新角色${dramaData.characters.length + 1}`,
+                role: "關鍵配角",
+                desc: "推動劇情反轉的重要人物。",
+                gender: "female",
+                outfit: "gown"
+            });
+            renderCharacters();
+            renderSimulator();
+        }
+
         function updateCharacter(idx, field, val) {
-            if (dramaData.characters[idx]) dramaData.characters[idx][field] = val;
+            if (dramaData.characters[idx]) {
+                dramaData.characters[idx][field] = val;
+                renderSimulator();
+            }
         }
 
         function updateDramaMeta(field, val) {
@@ -798,14 +1046,11 @@
             if (currentShotIdx >= ep.shots.length) currentShotIdx = 0;
             const shot = ep.shots[currentShotIdx];
 
-            const themeMap = {
-                crimson: 'from-rose-950 via-slate-900 to-red-950',
-                amber: 'from-amber-950 via-slate-900 to-orange-950',
-                purple: 'from-purple-950 via-slate-900 to-indigo-950',
-                gold: 'from-yellow-950 via-slate-900 to-amber-900',
-                pink: 'from-pink-950 via-slate-900 to-purple-950'
-            };
-            document.getElementById('simBackdrop').className = `absolute inset-0 bg-gradient-to-br ${themeMap[shot.themeColor] || themeMap.purple} transition-all duration-1000 animate-ken-burns`;
+            const simCanvas = document.getElementById('simCharacterCanvas');
+            if (simCanvas) {
+                const ctx = simCanvas.getContext('2d');
+                drawDramaSceneFrame(ctx, simCanvas.width, simCanvas.height, ep.epNumber, shot);
+            }
 
             document.getElementById('simProgressBars').innerHTML = ep.shots.map((_, idx) => `
                 <div class="flex-1 h-1 rounded-full overflow-hidden bg-white/25">
@@ -816,12 +1061,29 @@
             document.getElementById('simEpisodeBadge').textContent = `第 ${ep.epNumber} 集`;
             document.getElementById('simShotType').textContent = shot.shotType;
             document.getElementById('simSfxText').textContent = shot.sfx;
-            document.getElementById('simMoodEmoji').textContent = shot.mood || '🎬';
             document.getElementById('simVisualDesc').textContent = shot.visual;
             document.getElementById('simSpeakerTag').textContent = shot.speaker;
             document.getElementById('simDialogueText').textContent = `「${shot.dialogue}」`;
             document.getElementById('simDramaTitle').textContent = `@爆款短劇工場 · ${dramaData.title}`;
             document.getElementById('simShotCounter').textContent = `分鏡 ${currentShotIdx + 1} / ${ep.shots.length}`;
+        }
+
+        function speakCurrentDialogue() {
+            if (!audioEnabled) return;
+            const ep = dramaData.episodes[currentEpisodeIdx];
+            const shot = ep?.shots?.[currentShotIdx];
+            if (!shot) return;
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(shot.dialogue);
+                    utter.lang = 'zh-TW';
+                    const actor = findCharacterProfile(shot.speaker);
+                    utter.pitch = actor.gender === 'female' ? 1.25 : 0.85;
+                    utter.rate = 1.05;
+                    window.speechSynthesis.speak(utter);
+                }
+            } catch (e) {}
         }
 
         // ==========================================
@@ -834,13 +1096,14 @@
             renderEpisodeTabs();
             renderStoryboardCards();
             renderSimulator();
+            if (audioEnabled) { playDramaticTone(); speakCurrentDialogue(); }
         }
 
         function selectShot(sIdx) {
             currentShotIdx = sIdx;
             renderStoryboardCards();
             renderSimulator();
-            if (audioEnabled) playDramaticTone();
+            if (audioEnabled) { playDramaticTone(); speakCurrentDialogue(); }
         }
 
         function prevShot() {
@@ -855,7 +1118,7 @@
             }
             renderStoryboardCards();
             renderSimulator();
-            if (audioEnabled) playDramaticTone();
+            if (audioEnabled) { playDramaticTone(); speakCurrentDialogue(); }
         }
 
         function nextShot() {
@@ -872,7 +1135,7 @@
             }
             renderStoryboardCards();
             renderSimulator();
-            if (audioEnabled) playDramaticTone();
+            if (audioEnabled) { playDramaticTone(); speakCurrentDialogue(); }
         }
 
         function togglePlaySim() {
@@ -883,17 +1146,19 @@
         function startPlaySim() {
             isPlaying = true;
             document.getElementById('playPauseIcon').className = 'fa-solid fa-pause';
-            document.getElementById('playPauseText').textContent = '暫停分鏡預覽';
+            document.getElementById('playPauseText').textContent = '暫停人物短劇';
+            if (audioEnabled) speakCurrentDialogue();
             if (playTimer) clearInterval(playTimer);
-            playTimer = setInterval(nextShot, 3500);
+            playTimer = setInterval(nextShot, 3800);
         }
 
         function stopPlaySim() {
             isPlaying = false;
             if (playTimer) clearInterval(playTimer);
             playTimer = null;
+            try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
             document.getElementById('playPauseIcon').className = 'fa-solid fa-play';
-            document.getElementById('playPauseText').textContent = '自動播放分鏡預覽';
+            document.getElementById('playPauseText').textContent = '自動播放人物短劇';
         }
 
         async function toggleAudioEngine() {
@@ -907,15 +1172,17 @@
                         if (!synth) synth = new Tone.Synth().toDestination();
                         playDramaticTone();
                     }
+                    speakCurrentDialogue();
                     icon.className = 'fa-solid fa-volume-high';
-                    label.textContent = '音效: 開啟';
-                    showToast('已開啟劇院音效提示', 'success');
+                    label.textContent = '配音/音效: 開';
+                    showToast('已開啟人物配音與劇院音效', 'success');
                 } catch (e) {
                     audioEnabled = false;
                 }
             } else {
+                try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
                 icon.className = 'fa-solid fa-volume-xmark';
-                label.textContent = '音效: 靜音';
+                label.textContent = '配音/音效: 關';
             }
         }
 
@@ -952,7 +1219,7 @@
             renderEpisodeTabs();
             renderStoryboardCards();
             renderSimulator();
-            showToast("已新增一個分鏡！", "success");
+            showToast("已新增一個人物分鏡！", "success");
         }
 
         function deleteShot(sIdx) {
@@ -980,9 +1247,7 @@
         }
 
         function updateCurrentEpisodeSynopsis(value) {
-            if (dramaData.episodes[currentEpisodeIdx]) {
-                dramaData.episodes[currentEpisodeIdx].synopsis = value;
-            }
+            if (dramaData.episodes[currentEpisodeIdx]) dramaData.episodes[currentEpisodeIdx].synopsis = value;
         }
 
         function addBlankEpisode() {
@@ -1037,6 +1302,9 @@
                 "頂級拍賣會巔峰對決，豪擲千億碾壓",
                 "真相大白！舊怨清算與全新危機降臨"
             ];
+            const c0 = dramaData.characters?.[0]?.name || "男主角";
+            const c1 = dramaData.characters?.[1]?.name || "女主角";
+            const c2 = dramaData.characters?.[2]?.name || "反派";
             const episodes = [];
             for (let i = startEp; i <= endEp; i++) {
                 const twistTitle = plotTwists[(i - 1) % plotTwists.length];
@@ -1045,9 +1313,9 @@
                     title: `第${i}集：${twistTitle}`,
                     synopsis: `第 ${i} 集高能推進：圍繞「${conflict.slice(0, 26)}...」展開新一輪交鋒，結尾留下強烈懸念卡點。`,
                     shots: [
-                        { id: `fb_${Date.now()}_${i}_1`, shotType: "特寫鏡頭 (ECU)", mood: "⚡", themeColor: "crimson", visual: `緊扣「${genre}」氛圍，鏡頭急速推向主角冷冽的雙眼，現場氣氛劍拔弩張。`, speaker: dramaData.characters?.[0]?.name || "主角", dialogue: i === 1 ? "你們真以為，我還是任人宰割的軟柿子嗎？" : `第 ${i} 局才剛剛開始，誰笑到最後還不一定！`, sfx: "重低音衝擊 + 心跳加速" },
-                        { id: `fb_${Date.now()}_${i}_2`, shotType: "中近景 (MCU)", mood: "🔥", themeColor: "amber", visual: "對手一臉得意地步步緊逼，卻沒注意到主角早已佈下天羅地網。", speaker: dramaData.characters?.[1]?.name || "對手", dialogue: "這次我看你還能搬出什麼救兵，乖乖認輸吧！", sfx: "緊張弦樂快速推進" },
-                        { id: `fb_${Date.now()}_${i}_3`, shotType: "仰拍特寫 (Low Angle)", mood: "👑", themeColor: "gold", visual: "關鍵證據與神秘權杖同時亮相，全場燈光聚焦，眾人震驚得鴉雀無聲。", speaker: "神秘助理", dialogue: "全場肅靜！真正的幕後主宰已經親臨現場！", sfx: "史詩級交響樂高潮卡點" }
+                        { id: `fb_${Date.now()}_${i}_1`, shotType: "特寫鏡頭 (ECU)", mood: "⚡", themeColor: "crimson", visual: `緊扣「${genre}」氛圍，鏡頭急速推向${c0}冷冽的雙眼，現場氣氛劍拔弩張。`, speaker: c0, dialogue: i === 1 ? "你們真以為，我還是任人宰割的軟柿子嗎？" : `第 ${i} 局才剛剛開始，誰笑到最後還不一定！`, sfx: "重低音衝擊 + 心跳加速" },
+                        { id: `fb_${Date.now()}_${i}_2`, shotType: "全景 (WS)", mood: "🔥", themeColor: "amber", visual: `${c2}一臉得意地步步緊逼，卻沒注意到${c1}早已掌握關鍵證據。`, speaker: c2, dialogue: "這次我看你們還能搬出什麼救兵，乖乖認輸吧！", sfx: "緊張弦樂快速推進" },
+                        { id: `fb_${Date.now()}_${i}_3`, shotType: "過肩鏡頭 (OTS)", mood: "👑", themeColor: "gold", visual: `關鍵底牌同時亮相，全場燈光聚焦在${c1}身上，眾人震驚得鴉雀無聲。`, speaker: c1, dialogue: "睜大眼睛看清楚，誰才是真正的主宰！", sfx: "史詩級交響樂高潮卡點" }
                     ]
                 });
             }
@@ -1070,22 +1338,23 @@
             loadingOverlay.classList.add('flex');
 
             setTimeout(() => {
-                dramaData = {
-                    title: `《${selectedGenre}：絕地反擊風暴》`,
-                    genre: selectedGenre,
-                    logline: conflict,
-                    characters: [
-                        { name: "核心主角", role: `${selectedGenre}主角`, desc: protagonist.slice(0, 60) },
-                        { name: "宿命對手", role: "核心反派", desc: "處處刁難主角，最終自食惡果。" }
-                    ],
-                    episodes: buildLocalEpisodesRange(1, epCount, selectedGenre, protagonist, conflict)
-                };
+                const defaultOutfit = selectedGenre === '古裝穿越' ? 'ancient' : 'ceo_suit';
+                dramaData.title = `《${selectedGenre}：絕地反擊風暴》`;
+                dramaData.genre = selectedGenre;
+                dramaData.logline = conflict;
+                dramaData.characters = [
+                    { name: "陸沉", role: `${selectedGenre}男主`, desc: protagonist.slice(0, 60), gender: "male", outfit: defaultOutfit },
+                    { name: "蘇清顏", role: `${selectedGenre}女主`, desc: "外柔內剛、絕地反擊。", gender: "female", outfit: selectedGenre === '古裝穿越' ? 'ancient' : 'gown' },
+                    { name: "顧明軒", role: "核心反派", desc: "處處刁難主角，最終自食惡果。", gender: "male", outfit: "villain" }
+                ];
+                dramaData.episodes = buildLocalEpisodesRange(1, epCount, selectedGenre, protagonist, conflict);
+
                 currentEpisodeIdx = 0;
                 currentShotIdx = 0;
                 renderAll();
                 loadingOverlay.classList.add('hidden');
                 loadingOverlay.classList.remove('flex');
-                showToast(`✨ 已生成共 ${epCount} 集爆款短劇劇本與分鏡！`, "success");
+                showToast(`✨ 已生成共 ${epCount} 集人物短劇劇本與分鏡！`, "success");
             }, 600);
         }
 
@@ -1171,7 +1440,7 @@
         }
 
         // ==========================================
-        // 9:16 CANVAS VIDEO RENDERER
+        // 9:16 CANVAS VIDEO RENDERER (WITH CHARACTERS)
         // ==========================================
         function toggleRenderRangeInputs() {
             const scope = document.getElementById('renderScopeSelect').value;
@@ -1270,57 +1539,46 @@
             activeMediaRecorder.start();
 
             const fps = 30;
-            const framesPerShot = 75; // 2.5s per shot
+            const framesPerShot = 75;
             const totalFrames = shotsToRender.length * framesPerShot;
-            const colorMap = {
-                crimson: ['#4c0519', '#09090b'],
-                amber: ['#451a03', '#09090b'],
-                purple: ['#3b0764', '#09090b'],
-                gold: ['#422006', '#09090b'],
-                pink: ['#500724', '#09090b']
-            };
 
             let frameCounter = 0;
             for (let i = 0; i < shotsToRender.length; i++) {
                 if (cancelRenderRequested) break;
                 const item = shotsToRender[i];
-                const colors = colorMap[item.shot.themeColor] || colorMap.purple;
 
                 for (let f = 0; f < framesPerShot; f++) {
                     if (cancelRenderRequested) break;
 
-                    const grad = ctx.createLinearGradient(0, 0, width, height);
-                    grad.addColorStop(0, colors[0]);
-                    grad.addColorStop(1, colors[1]);
-                    ctx.fillStyle = grad;
-                    ctx.fillRect(0, 0, width, height);
+                    drawDramaSceneFrame(ctx, width, height, item.epNumber, item.shot);
 
-                    ctx.fillStyle = 'rgba(255,255,255,0.85)';
-                    ctx.font = `bold ${Math.round(width * 0.032)}px sans-serif`;
-                    ctx.fillText(`第 ${item.epNumber} 集 · ${item.shot.shotType}`, width * 0.08, height * 0.08);
+                    // Top Episode Badge
+                    ctx.fillStyle = 'rgba(0,0,0,0.55)';
+                    ctx.fillRect(width * 0.06, height * 0.05, width * 0.52, height * 0.045);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = `bold ${Math.round(width * 0.028)}px sans-serif`;
+                    ctx.textAlign = 'left';
+                    ctx.fillText(`第 ${item.epNumber} 集 · ${item.shot.shotType}`, width * 0.08, height * 0.082);
 
-                    ctx.font = `${Math.round(width * 0.14)}px sans-serif`;
+                    // Bottom Subtitle Band
+                    ctx.fillStyle = 'rgba(0,0,0,0.65)';
+                    ctx.fillRect(0, height * 0.72, width, height * 0.28);
+
                     ctx.textAlign = 'center';
-                    ctx.fillText(item.shot.mood || '🎬', width * 0.5, height * 0.36);
-
-                    ctx.fillStyle = 'rgba(255,255,255,0.9)';
-                    ctx.font = `${Math.round(width * 0.035)}px sans-serif`;
-                    wrapCanvasText(ctx, item.shot.visual, width * 0.5, height * 0.46, width * 0.82, Math.round(width * 0.052));
-
                     ctx.fillStyle = '#f59e0b';
                     ctx.font = `bold ${Math.round(width * 0.038)}px sans-serif`;
-                    ctx.fillText(item.shot.speaker, width * 0.5, height * 0.72);
+                    ctx.fillText(item.shot.speaker, width * 0.5, height * 0.77);
 
                     ctx.fillStyle = '#ffffff';
                     ctx.font = `bold ${Math.round(width * 0.044)}px sans-serif`;
-                    wrapCanvasText(ctx, `「${item.shot.dialogue}」`, width * 0.5, height * 0.78, width * 0.84, Math.round(width * 0.062));
+                    wrapCanvasText(ctx, `「${item.shot.dialogue}」`, width * 0.5, height * 0.83, width * 0.84, Math.round(width * 0.062));
                     ctx.textAlign = 'left';
 
                     frameCounter++;
                     const pct = Math.min(100, Math.round((frameCounter / totalFrames) * 100));
                     document.getElementById('renderProgressBar').style.width = `${pct}%`;
                     document.getElementById('renderPercentText').textContent = `${pct}%`;
-                    document.getElementById('renderStatusText').textContent = `合成第 ${item.epNumber} 集分鏡 ${item.shotIndex + 1}/${item.totalInEp}...`;
+                    document.getElementById('renderStatusText').textContent = `合成人物第 ${item.epNumber} 集分鏡 ${item.shotIndex + 1}/${item.totalInEp}...`;
 
                     await new Promise(r => setTimeout(r, 1000 / fps));
                 }
@@ -1349,9 +1607,9 @@
             const dlLink = document.getElementById('downloadVideoLink');
             dlLink.href = renderedVideoBlobUrl;
             dlLink.download = fileName;
-            document.getElementById('renderOutputSummary').textContent = `已合成 ${shotsToRender.length} 個分鏡（約 ${fileSizeMB} MB）`;
+            document.getElementById('renderOutputSummary').textContent = `已合成 ${shotsToRender.length} 個含人物演出分鏡（約 ${fileSizeMB} MB）`;
             document.getElementById('renderDownloadBox').classList.remove('hidden');
-            showToast("🎬 9:16 影片渲染完成，可以點擊下載！", "success");
+            showToast("🎬 9:16 人物短劇影片渲染完成，可以點擊下載！", "success");
         }
 
         function cancelVideoRender() {

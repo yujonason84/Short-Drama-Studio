@@ -4,13 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI 短劇製作與劇本生成工作室 | Short Drama Studio</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Tone.js for Studio Ambient & Dramatic Sound Effects -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-    <!-- Google Fonts: Noto Sans TC & Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
     
     <script>
@@ -37,7 +33,6 @@
                         }
                     },
                     animation: {
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
                         'ken-burns': 'kenBurns 12s ease-in-out infinite alternate',
                         'subtitle-pop': 'subtitlePop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
                     },
@@ -57,45 +52,19 @@
     </script>
 
     <style>
-        /* Custom Scrollbar for Dark Studio Feel */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #121216;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #2e2e3d;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #9333ea;
-        }
-
-        /* Film Grain & Vignette Overlay for 9:16 Simulator */
-        .film-vignette {
-            background: radial-gradient(circle, rgba(0,0,0,0) 50%, rgba(0,0,0,0.75) 100%);
-        }
-        
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #121216; }
+        ::-webkit-scrollbar-thumb { background: #2e2e3d; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9333ea; }
+        .film-vignette { background: radial-gradient(circle, rgba(0,0,0,0) 50%, rgba(0,0,0,0.75) 100%); }
         .subtitle-stroke {
-            text-shadow: 
-                0 2px 4px rgba(0, 0, 0, 0.9),
-                0 0 12px rgba(0, 0, 0, 0.8),
-                -1px -1px 0 #000,  
-                 1px -1px 0 #000,
-                -1px  1px 0 #000,
-                 1px  1px 0 #000;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.9), 0 0 12px rgba(0,0,0,0.8), -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
         }
-
-        /* Glassmorphism panels */
         .glass-panel {
             background: rgba(24, 24, 31, 0.85);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
-
-        /* Genre pill active state */
         .genre-btn.active {
             background: linear-gradient(135deg, rgba(147, 51, 234, 0.3), rgba(245, 158, 11, 0.2));
             border-color: #a855f7;
@@ -106,13 +75,12 @@
 </head>
 <body class="bg-studio-950 text-gray-100 font-sans antialiased min-h-screen flex flex-col selection:bg-neon-purple selection:text-white">
 
-    <!-- Toast Notification Container (No alert() used) -->
+    <!-- Toast Notification Container -->
     <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- Top Navigation Header -->
     <header class="sticky top-0 z-40 bg-studio-900/90 backdrop-blur-md border-b border-white/10 px-4 lg:px-8 py-3.5">
         <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-4">
-            <!-- Brand Identity -->
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-purple to-neon-amber flex items-center justify-center shadow-lg shadow-neon-purple/30">
                     <i class="fa-solid fa-clapperboard text-white text-lg"></i>
@@ -130,27 +98,26 @@
                 </div>
             </div>
 
-            <!-- Action Toolbar -->
             <div class="flex items-center gap-2 sm:gap-3">
-                <button onclick="loadSampleProject()" class="px-3 py-2 rounded-xl bg-studio-800 hover:bg-studio-700 text-xs sm:text-sm font-medium text-gray-300 border border-white/10 transition flex items-center gap-2">
+                <button type="button" onclick="loadSampleProject()" class="px-3 py-2 rounded-xl bg-studio-800 hover:bg-studio-700 text-xs sm:text-sm font-medium text-gray-300 border border-white/10 transition flex items-center gap-2">
                     <i class="fa-solid fa-wand-magic-sparkles text-neon-amber"></i>
                     <span>載入爆款範例</span>
                 </button>
-                <button onclick="copyStoryboardTable()" class="px-3 py-2 rounded-xl bg-studio-800 hover:bg-studio-700 text-xs sm:text-sm font-medium text-gray-300 border border-white/10 transition flex items-center gap-2">
+                <button type="button" onclick="copyStoryboardTable()" class="px-3 py-2 rounded-xl bg-studio-800 hover:bg-studio-700 text-xs sm:text-sm font-medium text-gray-300 border border-white/10 transition flex items-center gap-2">
                     <i class="fa-regular fa-copy text-neon-purpleLight"></i>
                     <span class="hidden md:inline">複製分鏡表</span>
                 </button>
                 <div class="relative group">
-                    <button class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500/20 to-purple-500/20 hover:from-amber-500/30 hover:to-purple-500/30 text-xs sm:text-sm font-semibold text-amber-300 border border-amber-500/40 transition flex items-center gap-2">
+                    <button type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500/20 to-purple-500/20 hover:from-amber-500/30 hover:to-purple-500/30 text-xs sm:text-sm font-semibold text-amber-300 border border-amber-500/40 transition flex items-center gap-2">
                         <i class="fa-solid fa-file-export"></i>
                         <span>匯出劇本</span>
                         <i class="fa-solid fa-chevron-down text-[10px]"></i>
                     </button>
                     <div class="absolute right-0 mt-2 w-44 rounded-xl bg-studio-850 border border-white/15 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden z-50">
-                        <button onclick="exportScript('txt')" class="w-full text-left px-4 py-2.5 text-xs text-gray-200 hover:bg-neon-purple/30 flex items-center gap-2.5 transition">
+                        <button type="button" onclick="exportScript('txt')" class="w-full text-left px-4 py-2.5 text-xs text-gray-200 hover:bg-neon-purple/30 flex items-center gap-2.5 transition">
                             <i class="fa-regular fa-file-lines text-amber-400"></i> 匯出純文字劇本 (.TXT)
                         </button>
-                        <button onclick="exportScript('json')" class="w-full text-left px-4 py-2.5 text-xs text-gray-200 hover:bg-neon-purple/30 flex items-center gap-2.5 transition border-t border-white/5">
+                        <button type="button" onclick="exportScript('json')" class="w-full text-left px-4 py-2.5 text-xs text-gray-200 hover:bg-neon-purple/30 flex items-center gap-2.5 transition border-t border-white/5">
                             <i class="fa-solid fa-code text-purple-400"></i> 匯出結構化分鏡 (.JSON)
                         </button>
                     </div>
@@ -159,10 +126,10 @@
         </div>
     </header>
 
-    <!-- Main Studio Workspace (3-Column Responsive Grid) -->
+    <!-- Main Studio Workspace -->
     <main class="flex-1 max-w-[1600px] w-full mx-auto p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
-        <!-- COLUMN 1: Creative Setup & AI Generator (Left - 3 cols on XL, 4 on LG) -->
+        <!-- COLUMN 1: Creative Setup -->
         <section class="lg:col-span-4 xl:col-span-3 glass-panel rounded-2xl p-5 flex flex-col gap-5 shadow-xl">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <h2 class="text-base font-bold text-white flex items-center gap-2">
@@ -172,11 +139,10 @@
                 <span class="text-xs text-gray-400">Step 1</span>
             </div>
 
-            <!-- Genre Selection -->
             <div>
-                <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2.5">
+                <span class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2.5">
                     選擇爆款短劇類型
-                </label>
+                </span>
                 <div class="grid grid-cols-2 gap-2" id="genreGrid">
                     <button type="button" data-genre="霸道總裁" class="genre-btn active px-3 py-2.5 rounded-xl bg-studio-800/80 border border-white/10 text-xs font-medium text-gray-300 hover:border-purple-500/50 transition flex items-center gap-2">
                         <span>👑</span> 霸道總裁
@@ -199,20 +165,18 @@
                 </div>
             </div>
 
-            <!-- Episode Count Selector -->
             <div>
                 <div class="flex justify-between items-center mb-2">
                     <label for="episodeCount" class="text-xs font-semibold text-gray-300 uppercase tracking-wider">
-                        微短劇集數設定 (1～30 集)
+                        微短劇集數 (1～30 集)
                     </label>
                     <div class="flex items-center gap-1.5">
-                        <input type="number" id="episodeCountInput" min="1" max="30" value="5" class="w-14 text-center rounded-lg bg-studio-900 border border-amber-500/40 text-amber-300 text-xs font-bold py-0.5 outline-none focus:border-amber-400">
+                        <input type="number" id="episodeCountInput" aria-label="集數數字輸入" min="1" max="30" value="5" class="w-12 text-center rounded-lg bg-studio-900 border border-amber-500/40 text-amber-300 text-xs font-bold py-0.5 outline-none focus:border-amber-400">
                         <span id="episodeCountLabel" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                            5 集 (標準起承轉合)
+                            5 集
                         </span>
                     </div>
                 </div>
-                <!-- Quick Preset Buttons -->
                 <div class="grid grid-cols-6 gap-1.5 mb-2.5" id="episodePresetGrid">
                     <button type="button" data-ep="3" class="ep-preset-btn py-1 rounded-lg bg-studio-800 hover:bg-studio-700 border border-white/10 text-[11px] font-semibold text-gray-300 transition">3集</button>
                     <button type="button" data-ep="5" class="ep-preset-btn py-1 rounded-lg bg-neon-purple/30 border border-purple-400 text-[11px] font-bold text-white transition">5集</button>
@@ -225,34 +189,30 @@
                 <div class="flex justify-between text-[10px] text-gray-500 mt-1 px-1">
                     <span>1集(爆點)</span>
                     <span>10集(中篇)</span>
-                    <span>20集(長篇爽劇)</span>
+                    <span>20集(長篇)</span>
                     <span>30集(完整季)</span>
                 </div>
             </div>
 
-            <!-- Protagonist Setup -->
             <div>
                 <label for="protagonistInput" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">
                     主角人設與反差亮點
                 </label>
-                <textarea id="protagonistInput" rows="2" placeholder="例如：表面是落魄外賣員，實則是全球最大財團神祕繼承人陸沉；女主林晚星則是被家族逼婚的傲嬌千金。" class="w-full rounded-xl bg-studio-900 border border-white/10 focus:border-neon-purple focus:ring-1 focus:ring-neon-purple text-sm text-gray-100 p-3 placeholder-gray-500 transition resize-none">表面是落魄外賣員，實則是全球最大財團神祕繼承人陸沉；女主蘇清顏則是被繼母逼迫替嫁的落難千金。</textarea>
+                <textarea id="protagonistInput" rows="2" class="w-full rounded-xl bg-studio-900 border border-white/10 focus:border-neon-purple focus:ring-1 focus:ring-neon-purple text-sm text-gray-100 p-3 placeholder-gray-500 transition resize-none">表面是落魄外賣員，實則是全球最大財團神祕繼承人陸沉；女主蘇清顏則是被繼母逼迫替嫁的落難千金。</textarea>
             </div>
 
-            <!-- Core Conflict & Hook -->
             <div>
                 <label for="conflictInput" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">
                     核心衝突與開篇「黃金3秒」鉤子
                 </label>
-                <textarea id="conflictInput" rows="3" placeholder="例如：婚禮現場，未婚夫當眾悔婚並羞辱女主，沒想到女主隨手拉來送外賣的男主領證，卻不知他身價千億..." class="w-full rounded-xl bg-studio-900 border border-white/10 focus:border-neon-purple focus:ring-1 focus:ring-neon-purple text-sm text-gray-100 p-3 placeholder-gray-500 transition resize-none">訂婚宴上，渣男未婚夫當眾撕毀婚約並羞辱蘇清顏，蘇清顏一怒之下隨手拉住剛送外賣進場的陸沉閃婚，全場嘲笑她嫁給窮鬼，卻不知下一秒全球首富車隊停在門口喊他少主！</textarea>
+                <textarea id="conflictInput" rows="3" class="w-full rounded-xl bg-studio-900 border border-white/10 focus:border-neon-purple focus:ring-1 focus:ring-neon-purple text-sm text-gray-100 p-3 placeholder-gray-500 transition resize-none">訂婚宴上，渣男未婚夫當眾撕毀婚約並羞辱蘇清顏，蘇清顏一怒之下隨手拉住剛送外賣進場的陸沉閃婚，全場嘲笑她嫁給窮鬼，卻不知下一秒全球首富車隊停在門口喊他少主！</textarea>
             </div>
 
-            <!-- Generate Button -->
-            <button id="generateBtn" onclick="generateDramaScript()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-neon-purple via-purple-600 to-amber-500 hover:from-purple-500 hover:to-amber-400 text-white font-bold text-sm shadow-lg shadow-purple-600/30 hover:shadow-purple-500/50 transition-all transform active:scale-[0.98] flex items-center justify-center gap-2.5">
-                <i class="fa-solid fa-sparkles text-amber-200"></i>
+            <button type="button" id="generateBtn" onclick="generateDramaScript()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-neon-purple via-purple-600 to-amber-500 hover:from-purple-500 hover:to-amber-400 text-white font-bold text-sm shadow-lg shadow-purple-600/30 hover:shadow-purple-500/50 transition-all transform active:scale-[0.98] flex items-center justify-center gap-2.5">
+                <i class="fa-solid fa-wand-magic-sparkles text-amber-200"></i>
                 <span>一鍵生成短劇劇本與分鏡</span>
             </button>
 
-            <!-- Studio Tips -->
             <div class="rounded-xl bg-studio-900/90 border border-white/5 p-3.5 text-xs text-gray-400 space-y-1.5">
                 <div class="font-semibold text-amber-400 flex items-center gap-1.5">
                     <i class="fa-solid fa-bolt"></i> 短劇爆款法則提示
@@ -262,10 +222,8 @@
             </div>
         </section>
 
-        <!-- COLUMN 2: Script & Editable Storyboard Workspace (Center - 5 cols on XL, 8 on LG) -->
+        <!-- COLUMN 2: Script & Storyboard Editor -->
         <section class="lg:col-span-8 xl:col-span-5 flex flex-col gap-5">
-            
-            <!-- Drama Overview Card (Editable Title, Logline, Characters) -->
             <div class="glass-panel rounded-2xl p-5 shadow-xl space-y-4">
                 <div class="flex items-center justify-between border-b border-white/10 pb-3">
                     <h2 class="text-base font-bold text-white flex items-center gap-2">
@@ -277,28 +235,22 @@
                     </span>
                 </div>
 
-                <!-- Editable Drama Title -->
                 <div>
-                    <label class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">爆款短劇劇名（點擊可直接編輯）</label>
+                    <label for="dramaTitleInput" class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">爆款短劇劇名（點擊可直接編輯）</label>
                     <input type="text" id="dramaTitleInput" value="《閃婚後，我的外賣員老公竟是全球首富》" oninput="updateDramaMeta('title', this.value)" class="w-full mt-1 bg-studio-900/90 border border-white/10 focus:border-amber-400 rounded-xl px-3.5 py-2 text-base sm:text-lg font-black text-amber-300 outline-none transition">
                 </div>
 
-                <!-- Editable Logline -->
                 <div>
-                    <label class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">一句話吸睛賣點 (Logline)</label>
+                    <label for="dramaLoglineInput" class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">一句話吸睛賣點 (Logline)</label>
                     <textarea id="dramaLoglineInput" rows="2" oninput="updateDramaMeta('logline', this.value)" class="w-full mt-1 bg-studio-900/90 border border-white/10 focus:border-purple-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-gray-200 outline-none transition resize-none">訂婚宴遭渣男背叛，落難千金隨手拉個外賣員領證，誰料他竟是掌控全球經濟命脈的隱世財閥繼承人！</textarea>
                 </div>
 
-                <!-- Character Profiles -->
                 <div>
-                    <label class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5 block">核心角色設定</label>
-                    <div id="characterList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <!-- Rendered dynamically -->
-                    </div>
+                    <span class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5 block">核心角色設定</span>
+                    <div id="characterList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
                 </div>
             </div>
 
-            <!-- Episode Tabs & Storyboard Cards Editor -->
             <div class="glass-panel rounded-2xl p-5 shadow-xl flex flex-col gap-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                     <div class="flex items-center gap-2">
@@ -309,83 +261,66 @@
                         </span>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <button onclick="continueDramaEpisodes(5)" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/25 to-purple-500/25 hover:from-amber-500/40 hover:to-purple-500/40 text-amber-300 border border-amber-500/40 text-xs font-bold transition flex items-center gap-1" title="根據現有劇情接續生成更多集數">
+                        <button type="button" onclick="continueDramaEpisodes(5)" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/25 to-purple-500/25 hover:from-amber-500/40 hover:to-purple-500/40 text-amber-300 border border-amber-500/40 text-xs font-bold transition flex items-center gap-1">
                             <i class="fa-solid fa-wand-magic-sparkles"></i>
-                            <span>+ AI 續寫 5 集</span>
+                            <span>+ 續寫 5 集</span>
                         </button>
-                        <button onclick="addBlankEpisode()" class="px-2.5 py-1.5 rounded-xl bg-studio-800 hover:bg-studio-700 text-gray-200 border border-white/10 text-xs font-semibold transition flex items-center gap-1" title="手動新增一集空白劇本">
+                        <button type="button" onclick="addBlankEpisode()" class="px-2.5 py-1.5 rounded-xl bg-studio-800 hover:bg-studio-700 text-gray-200 border border-white/10 text-xs font-semibold transition flex items-center gap-1">
                             <i class="fa-solid fa-folder-plus text-purple-300"></i>
                             <span>+ 空白集</span>
                         </button>
-                        <button onclick="addNewShot()" class="px-2.5 py-1.5 rounded-xl bg-neon-purple/20 hover:bg-neon-purple/40 text-purple-200 border border-neon-purple/40 text-xs font-semibold transition flex items-center gap-1">
+                        <button type="button" onclick="addNewShot()" class="px-2.5 py-1.5 rounded-xl bg-neon-purple/20 hover:bg-neon-purple/40 text-purple-200 border border-neon-purple/40 text-xs font-semibold transition flex items-center gap-1">
                             <i class="fa-solid fa-plus"></i>
                             <span>新增分鏡</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Quick Episode Jump Bar (Helpful when 10-30 episodes exist) -->
                 <div class="flex flex-wrap items-center justify-between gap-2 bg-studio-900/70 border border-white/5 rounded-xl px-3 py-2">
                     <div class="flex items-center gap-2">
-                        <span class="text-[11px] text-gray-400"><i class="fa-solid fa-compass text-purple-400 mr-1"></i>快速跳轉集數：</span>
-                        <select id="episodeJumpSelect" onchange="switchEpisode(parseInt(this.value, 10))" class="rounded-lg bg-studio-800 border border-white/10 text-xs text-gray-100 px-2.5 py-1 outline-none focus:border-neon-purple max-w-[210px]">
-                            <!-- Dynamic options -->
-                        </select>
+                        <label for="episodeJumpSelect" class="text-[11px] text-gray-400"><i class="fa-solid fa-compass text-purple-400 mr-1"></i>快速跳轉集數：</label>
+                        <select id="episodeJumpSelect" onchange="switchEpisode(parseInt(this.value, 10))" class="rounded-lg bg-studio-800 border border-white/10 text-xs text-gray-100 px-2.5 py-1 outline-none focus:border-neon-purple max-w-[210px]"></select>
                     </div>
-                    <button onclick="deleteCurrentEpisode()" class="px-2 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 text-[11px] font-medium transition flex items-center gap-1" title="刪除目前這一集">
+                    <button type="button" onclick="deleteCurrentEpisode()" class="px-2 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 text-[11px] font-medium transition flex items-center gap-1">
                         <i class="fa-solid fa-trash-can"></i>
                         <span>刪除此集</span>
                     </button>
                 </div>
 
-                <!-- Episode Selector Pills (Scrollable + Clean Wrap) -->
-                <div id="episodeTabs" class="flex items-center gap-1.5 overflow-x-auto pb-1.5 max-h-28 flex-wrap">
-                    <!-- Dynamic Episode Tabs -->
-                </div>
+                <div id="episodeTabs" class="flex items-center gap-1.5 overflow-x-auto pb-1.5 max-h-28 flex-wrap"></div>
 
-                <!-- Current Episode Synopsis Box -->
                 <div class="rounded-xl bg-studio-900/90 border border-amber-500/20 p-3 space-y-1.5">
                     <div class="flex items-center justify-between gap-2">
-                        <input type="text" id="episodeTitleInput" oninput="updateCurrentEpisodeTitle(this.value)" class="bg-transparent text-xs sm:text-sm font-bold text-amber-400 outline-none flex-1 focus:underline" value="第1集：訂婚宴退婚，隨手拉外賣員領證">
+                        <input type="text" id="episodeTitleInput" aria-label="集數標題" oninput="updateCurrentEpisodeTitle(this.value)" class="bg-transparent text-xs sm:text-sm font-bold text-amber-400 outline-none flex-1 focus:underline" value="第1集：訂婚宴退婚，隨手拉外賣員領證">
                         <span id="shotCountBadge" class="text-[11px] text-gray-400 shrink-0">共 4 個分鏡</span>
                     </div>
-                    <textarea id="episodeSynopsisInput" rows="2" oninput="updateCurrentEpisodeSynopsis(this.value)" class="w-full bg-transparent text-xs sm:text-sm text-gray-200 outline-none resize-none leading-relaxed"></textarea>
+                    <textarea id="episodeSynopsisInput" aria-label="本集大綱" rows="2" oninput="updateCurrentEpisodeSynopsis(this.value)" class="w-full bg-transparent text-xs sm:text-sm text-gray-200 outline-none resize-none leading-relaxed"></textarea>
                 </div>
 
-                <!-- Storyboard Cards List -->
-                <div id="storyboardList" class="space-y-3 max-h-[620px] overflow-y-auto pr-1">
-                    <!-- Dynamic Storyboard Cards -->
-                </div>
+                <div id="storyboardList" class="space-y-3 max-h-[620px] overflow-y-auto pr-1"></div>
             </div>
         </section>
 
-        <!-- COLUMN 3: 9:16 Vertical Short Drama Simulator (Right - 4 cols on XL, 12 on LG) -->
+        <!-- COLUMN 3: 9:16 Vertical Simulator & Video Renderer -->
         <section class="lg:col-span-12 xl:col-span-4 glass-panel rounded-2xl p-5 shadow-xl flex flex-col items-center sticky top-20">
             <div class="w-full flex items-center justify-between border-b border-white/10 pb-3 mb-4">
                 <h2 class="text-base font-bold text-white flex items-center gap-2">
                     <span class="w-2 h-5 rounded-full bg-gradient-to-b from-neon-purple to-neon-amber"></span>
                     9:16 直屏短劇模擬預覽器
                 </h2>
-                <button id="audioToggleBtn" onclick="toggleAudioEngine()" class="px-2.5 py-1 rounded-lg bg-studio-800 hover:bg-studio-700 text-xs text-amber-300 border border-amber-500/30 flex items-center gap-1.5 transition" title="開啟/關閉劇院音效氛圍">
+                <button type="button" id="audioToggleBtn" onclick="toggleAudioEngine()" class="px-2.5 py-1 rounded-lg bg-studio-800 hover:bg-studio-700 text-xs text-amber-300 border border-amber-500/30 flex items-center gap-1.5 transition">
                     <i id="audioIcon" class="fa-solid fa-volume-xmark"></i>
                     <span id="audioLabel">音效: 靜音</span>
                 </button>
             </div>
 
-            <!-- Realistic 9:16 Mobile Frame -->
+            <!-- 9:16 Mobile Frame -->
             <div class="relative w-[300px] sm:w-[320px] aspect-[9/16] rounded-[2.25rem] border-[6px] border-studio-700 bg-black shadow-[0_0_50px_rgba(147,51,234,0.25)] overflow-hidden flex flex-col justify-between select-none">
-                
-                <!-- Dynamic Animated Visual Backdrop -->
                 <div id="simBackdrop" class="absolute inset-0 bg-gradient-to-br from-purple-950 via-slate-900 to-amber-950 transition-all duration-1000 animate-ken-burns"></div>
-                
-                <!-- Atmospheric Light Orbs / Visual FX -->
                 <div id="simGlowOrb1" class="absolute -top-10 -left-10 w-48 h-48 rounded-full bg-purple-600/30 blur-3xl transition-all duration-700"></div>
                 <div id="simGlowOrb2" class="absolute bottom-16 -right-10 w-52 h-52 rounded-full bg-amber-500/25 blur-3xl transition-all duration-700"></div>
-                
-                <!-- Cinematic Vignette -->
                 <div class="absolute inset-0 film-vignette pointer-events-none"></div>
 
-                <!-- Phone Notch & Status Bar -->
                 <div class="relative z-20 pt-3 px-4 flex items-center justify-between text-[11px] font-semibold text-white/90">
                     <span>9:41</span>
                     <div class="w-20 h-4 bg-black rounded-full border border-white/10 flex items-center justify-center">
@@ -397,12 +332,8 @@
                     </div>
                 </div>
 
-                <!-- Top Progress Bars (Stories / Short Drama Style) -->
-                <div id="simProgressBars" class="relative z-20 px-3 pt-2 flex gap-1">
-                    <!-- Dynamic segmented progress bars -->
-                </div>
+                <div id="simProgressBars" class="relative z-20 px-3 pt-2 flex gap-1"></div>
 
-                <!-- Top Info Overlay (Episode & Shot Type Badge) -->
                 <div class="relative z-20 px-3.5 pt-2 flex items-center justify-between">
                     <div class="flex items-center gap-1.5 bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
                         <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
@@ -416,84 +347,60 @@
                     </div>
                 </div>
 
-                <!-- Center Visual Scene Stage (Director's Visual Description & Mood Icon) -->
                 <div class="relative z-20 flex-1 flex flex-col items-center justify-center px-5 text-center my-2">
-                    <div id="simMoodEmoji" class="text-5xl mb-3 drop-shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-transform duration-500">
-                        🎬
-                    </div>
+                    <div id="simMoodEmoji" class="text-5xl mb-3 drop-shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-transform duration-500">🎬</div>
                     <div class="bg-black/45 backdrop-blur-sm border border-white/10 rounded-2xl p-3 max-w-full">
                         <span class="text-[10px] uppercase tracking-widest text-amber-400/90 font-bold block mb-1">
                             <i class="fa-solid fa-video mr-1"></i>畫面調度
                         </span>
-                        <p id="simVisualDesc" class="text-xs text-gray-100 leading-relaxed line-clamp-4">
-                            水晶吊燈下，蘇清顏身穿白色禮服站在宴會廳中央，眼神倔強地看著撕毀婚約的渣男。
-                        </p>
+                        <p id="simVisualDesc" class="text-xs text-gray-100 leading-relaxed"></p>
                     </div>
                 </div>
 
-                <!-- Bottom Subtitle & Short Drama Social UI Overlay -->
                 <div class="relative z-20 px-3.5 pb-5 flex flex-col gap-3">
-                    <!-- Dynamic Animated Subtitle Box -->
                     <div id="simSubtitleContainer" class="min-h-[68px] flex flex-col items-center justify-end text-center px-2">
-                        <span id="simSpeakerTag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-500 text-black mb-1 shadow-md">
-                            蘇清顏
-                        </span>
-                        <p id="simDialogueText" class="text-sm sm:text-base font-black text-white leading-snug subtitle-stroke animate-subtitle-pop">
-                            「退婚？求之不得！今天就算隨便找個送外賣的，也比你強百倍！」
-                        </p>
+                        <span id="simSpeakerTag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-500 text-black mb-1 shadow-md">蘇清顏</span>
+                        <p id="simDialogueText" class="text-sm sm:text-base font-black text-white leading-snug subtitle-stroke animate-subtitle-pop"></p>
                     </div>
 
-                    <!-- Simulated Short Video App Footer -->
                     <div class="flex items-end justify-between border-t border-white/10 pt-2.5">
                         <div class="flex-1 pr-2">
-                            <div id="simDramaTitle" class="text-xs font-bold text-white truncate">
-                                @爆款短劇工場 · 《閃婚後，我的外賣員老公竟是全球首富》
-                            </div>
+                            <div id="simDramaTitle" class="text-xs font-bold text-white truncate">@爆款短劇工場</div>
                             <div class="text-[10px] text-gray-300 mt-0.5 flex items-center gap-1.5">
                                 <span class="px-1.5 py-0.2 bg-red-600 text-white rounded text-[9px] font-bold">熱播中</span>
                                 <span id="simShotCounter">分鏡 1 / 4</span>
                             </div>
                         </div>
-                        <!-- Simulated Social Action Icons -->
                         <div class="flex items-center gap-2.5 text-white/90 text-xs">
-                            <div class="flex flex-col items-center">
-                                <i class="fa-solid fa-heart text-rose-500 text-sm"></i>
-                                <span class="text-[9px]">99w</span>
-                            </div>
-                            <div class="flex flex-col items-center">
-                                <i class="fa-solid fa-comment-dots text-sm"></i>
-                                <span class="text-[9px]">1.2w</span>
-                            </div>
+                            <div class="flex flex-col items-center"><i class="fa-solid fa-heart text-rose-500 text-sm"></i><span class="text-[9px]">99w</span></div>
+                            <div class="flex flex-col items-center"><i class="fa-solid fa-comment-dots text-sm"></i><span class="text-[9px]">1.2w</span></div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Simulator Playback Controls -->
+            <!-- Playback Controls -->
             <div class="w-full max-w-[320px] mt-4 bg-studio-900/90 border border-white/10 rounded-2xl p-3 flex flex-col gap-2.5">
                 <div class="flex items-center justify-between gap-2">
-                    <button onclick="prevShot()" class="w-10 h-10 rounded-xl bg-studio-800 hover:bg-studio-700 text-gray-200 flex items-center justify-center transition" title="上一鏡">
+                    <button type="button" onclick="prevShot()" class="w-10 h-10 rounded-xl bg-studio-800 hover:bg-studio-700 text-gray-200 flex items-center justify-center transition" title="上一鏡">
                         <i class="fa-solid fa-backward-step"></i>
                     </button>
-                    <button id="playPauseBtn" onclick="togglePlaySim()" class="flex-1 h-10 rounded-xl bg-gradient-to-r from-neon-purple to-amber-500 hover:opacity-95 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition">
+                    <button type="button" id="playPauseBtn" onclick="togglePlaySim()" class="flex-1 h-10 rounded-xl bg-gradient-to-r from-neon-purple to-amber-500 hover:opacity-95 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition">
                         <i id="playPauseIcon" class="fa-solid fa-play"></i>
                         <span id="playPauseText">自動播放分鏡預覽</span>
                     </button>
-                    <button onclick="nextShot()" class="w-10 h-10 rounded-xl bg-studio-800 hover:bg-studio-700 text-gray-200 flex items-center justify-center transition" title="下一鏡">
+                    <button type="button" onclick="nextShot()" class="w-10 h-10 rounded-xl bg-studio-800 hover:bg-studio-700 text-gray-200 flex items-center justify-center transition" title="下一鏡">
                         <i class="fa-solid fa-forward-step"></i>
                     </button>
                 </div>
 
-                <!-- Quick Episode Switcher for Simulator -->
                 <div class="flex items-center justify-between gap-2 text-xs text-gray-400 pt-1 border-t border-white/5">
                     <span class="shrink-0">預覽集數切換：</span>
-                    <div id="simEpisodeSwitcher" class="flex items-center gap-1 overflow-x-auto max-w-[200px] pb-0.5">
-                        <!-- Dynamic mini buttons -->
-                    </div>
+                    <div id="simEpisodeSwitcher" class="flex items-center gap-1 overflow-x-auto max-w-[200px] pb-0.5"></div>
                 </div>
             </div>
 
-            <!-- Real-Time 9:16 Video Render & Download Studio Card -->
+            <!-- Single Clean 9:16 Video Render Card (No Duplicate IDs) -->
             <div id="videoRenderPanel" class="w-full max-w-[320px] mt-3 bg-studio-900/95 border border-purple-500/30 rounded-2xl p-3.5 flex flex-col gap-3 shadow-lg">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-white flex items-center gap-1.5">
@@ -505,27 +412,25 @@
                     </span>
                 </div>
 
-                <!-- Render Scope & Resolution Options -->
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <div>
                         <label for="renderScopeSelect" class="block text-[10px] text-gray-400 mb-1">渲染範圍</label>
                         <select id="renderScopeSelect" onchange="toggleRenderRangeInputs()" class="w-full rounded-xl bg-studio-800 border border-white/10 focus:border-neon-purple text-gray-100 text-[11px] px-2.5 py-1.5 outline-none">
-                            <option value="current_episode" selected>整集完整渲染（目前集數）</option>
-                            <option value="current_shot">僅渲染目前選定分鏡</option>
-                            <option value="episode_range">指定集數區間連播渲染</option>
-                            <option value="all_episodes">全劇集數連續渲染</option>
+                            <option value="current_episode" selected>整集完整渲染</option>
+                            <option value="current_shot">僅目前選定分鏡</option>
+                            <option value="episode_range">指定集數區間</option>
+                            <option value="all_episodes">全劇連續渲染</option>
                         </select>
                     </div>
                     <div>
                         <label for="renderResSelect" class="block text-[10px] text-gray-400 mb-1">直屏畫質解析度</label>
                         <select id="renderResSelect" class="w-full rounded-xl bg-studio-800 border border-white/10 focus:border-neon-purple text-gray-100 text-[11px] px-2.5 py-1.5 outline-none">
-                            <option value="1080x1920" selected>1080 × 1920 (Full HD 9:16 直屏標準)</option>
-                            <option value="720x1280">720 × 1280 (HD 快速預覽)</option>
+                            <option value="1080x1920" selected>1080 × 1920 (Full HD)</option>
+                            <option value="720x1280">720 × 1280 (HD 快速)</option>
                         </select>
                     </div>
                 </div>
 
-                <!-- Optional Episode Range Selector -->
                 <div id="renderRangeBox" class="hidden grid-cols-2 gap-2 text-xs bg-studio-950/70 border border-white/10 rounded-xl p-2">
                     <div>
                         <label for="renderStartEpInput" class="block text-[10px] text-gray-400 mb-0.5">起始集數</label>
@@ -536,68 +441,32 @@
                         <input type="number" id="renderEndEpInput" min="1" max="30" value="3" class="w-full rounded-lg bg-studio-800 border border-white/10 text-gray-100 text-[11px] px-2 py-1 outline-none">
                     </div>
                 </div>
-            </div>
 
-            <!-- Real-Time 9:16 Video Render & Download Studio Card -->
-            <div id="videoRenderPanel" class="w-full max-w-[320px] mt-3 bg-studio-900/95 border border-purple-500/30 rounded-2xl p-3.5 flex flex-col gap-3 shadow-lg">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-white flex items-center gap-1.5">
-                        <i class="fa-solid fa-video text-amber-400"></i>
-                        <span>9:16 影片渲染與匯出</span>
-                    </span>
-                    <span id="renderSupportBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                        30 FPS 合成器就緒
-                    </span>
-                </div>
-
-                <!-- Render Scope & Resolution Options -->
-                <div class="grid grid-cols-2 gap-2 text-xs">
-                    <div>
-                        <label for="renderScopeSelect" class="block text-[10px] text-gray-400 mb-1">渲染範圍</label>
-                        <select id="renderScopeSelect" class="w-full rounded-xl bg-studio-800 border border-white/10 focus:border-neon-purple text-gray-100 text-[11px] px-2.5 py-1.5 outline-none">
-                            <option value="current_episode" selected>整集完整渲染（目前集數）</option>
-                            <option value="current_shot">僅渲染目前選定分鏡</option>
-                            <option value="all_episodes">全劇集數連續渲染</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="renderResSelect" class="block text-[10px] text-gray-400 mb-1">直屏畫質解析度</label>
-                        <select id="renderResSelect" class="w-full rounded-xl bg-studio-800 border border-white/10 focus:border-neon-purple text-gray-100 text-[11px] px-2.5 py-1.5 outline-none">
-                            <option value="1080x1920" selected>1080 × 1920 (Full HD 9:16 直屏標準)</option>
-                            <option value="720x1280">720 × 1280 (HD 快速預覽)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Start Render Action Button -->
-                <button id="renderVideoBtn" onclick="startVideoRenderWorkflow()" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-neon-purple hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2">
+                <button type="button" id="renderVideoBtn" onclick="startVideoRenderWorkflow()" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-neon-purple hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2">
                     <i id="renderBtnIcon" class="fa-solid fa-clapperboard"></i>
-                    <span id="renderBtnText">渲染並下載 1080×1920 影片</span>
+                    <span id="renderBtnText">渲染並下載直屏影片</span>
                 </button>
 
-                <!-- Real-Time Rendering Progress & Live Canvas Preview -->
                 <div id="renderProgressBox" class="hidden rounded-xl bg-studio-950/90 border border-white/10 p-2.5 space-y-2">
                     <div class="flex items-center justify-between text-[11px]">
-                        <span id="renderStatusText" class="text-amber-300 font-medium truncate pr-2">準備合成 1080×1920 畫格...</span>
+                        <span id="renderStatusText" class="text-amber-300 font-medium truncate pr-2">準備合成畫格...</span>
                         <span id="renderPercentText" class="text-purple-300 font-bold shrink-0">0%</span>
                     </div>
                     <div class="w-full h-2 rounded-full bg-studio-800 overflow-hidden">
                         <div id="renderProgressBar" class="h-full w-0 bg-gradient-to-r from-neon-purple to-amber-400 transition-all duration-150"></div>
                     </div>
-                    <!-- Live Compositor Preview Canvas -->
                     <div class="relative mx-auto w-[145px] aspect-[9/16] rounded-xl overflow-hidden border border-white/15 bg-black shadow-lg">
                         <canvas id="videoRenderCanvas" class="w-full h-full block"></canvas>
                         <div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-red-600/90 text-[9px] font-bold text-white flex items-center gap-1">
                             <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-                            <span id="recBadgeLabel">REC 1080×1920</span>
+                            <span id="recBadgeLabel">REC</span>
                         </div>
                     </div>
-                    <button id="cancelRenderBtn" onclick="cancelVideoRender()" class="w-full py-1.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 text-rose-200 border border-rose-500/30 text-[11px] font-semibold transition">
+                    <button type="button" id="cancelRenderBtn" onclick="cancelVideoRender()" class="w-full py-1.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 text-rose-200 border border-rose-500/30 text-[11px] font-semibold transition">
                         取消渲染
                     </button>
                 </div>
 
-                <!-- Completed Video Download Card -->
                 <div id="renderDownloadBox" class="hidden rounded-xl bg-emerald-950/40 border border-emerald-500/40 p-3 space-y-2">
                     <div class="flex items-center justify-between text-xs">
                         <span class="font-bold text-emerald-300 flex items-center gap-1.5">
@@ -608,11 +477,11 @@
                     </div>
                     <p id="renderOutputSummary" class="text-[11px] text-gray-300 leading-snug"></p>
                     <div class="flex items-center gap-2 pt-0.5">
-                        <a id="downloadVideoLink" href="#" download="short_drama_1080x1920.webm" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md">
+                        <a id="downloadVideoLink" href="#" download="short_drama.webm" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md">
                             <i class="fa-solid fa-download"></i>
-                            <span>立即下載 1080×1920 影片</span>
+                            <span>立即下載影片</span>
                         </a>
-                        <button onclick="resetRenderResult()" class="px-2.5 py-2 rounded-xl bg-studio-800 hover:bg-studio-700 text-gray-300 text-xs transition" title="清除目前影片檔案">
+                        <button type="button" onclick="resetRenderResult()" class="px-2.5 py-2 rounded-xl bg-studio-800 hover:bg-studio-700 text-gray-300 text-xs transition" title="清除">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
                     </div>
@@ -622,7 +491,7 @@
 
     </main>
 
-    <!-- Loading Overlay Modal for AI Generation -->
+    <!-- Loading Overlay -->
     <div id="loadingOverlay" class="fixed inset-0 z-50 bg-studio-950/85 backdrop-blur-md hidden flex-col items-center justify-center p-4">
         <div class="glass-panel rounded-3xl p-8 max-w-sm w-full text-center border border-purple-500/30 shadow-[0_0_50px_rgba(147,51,234,0.3)]">
             <div class="relative w-16 h-16 mx-auto mb-5">
@@ -631,16 +500,11 @@
                 <div class="absolute inset-0 flex items-center justify-center text-xl">🎬</div>
             </div>
             <h3 class="text-lg font-bold text-white mb-1.5">AI 編劇室正在高速運轉...</h3>
-            <p id="loadingStatusText" class="text-xs text-gray-400 leading-relaxed">
-                正在構思黃金前三秒衝突、拆解直屏分鏡景別與情緒音效...
-            </p>
+            <p id="loadingStatusText" class="text-xs text-gray-400 leading-relaxed">正在構思黃金前三秒衝突與分鏡...</p>
         </div>
     </div>
 
     <script>
-        // ==========================================
-        // 1. STATE MANAGEMENT & DEFAULT DATA
-        // ==========================================
         let selectedGenre = "霸道總裁";
         let currentEpisodeIdx = 0;
         let currentShotIdx = 0;
@@ -649,16 +513,12 @@
         let audioEnabled = false;
         let synth = null;
 
-        // Video Render & MediaRecorder State
         let isRenderingVideo = false;
         let cancelRenderRequested = false;
         let activeMediaRecorder = null;
         let renderedVideoBlobUrl = null;
-        let renderAudioCtx = null;
-        let renderAudioDest = null;
 
-        // Default rich short-drama project state
-        let dramaData = {
+        const defaultSampleData = {
             title: "《閃婚後，我的外賣員老公竟是全球首富》",
             genre: "霸道總裁",
             logline: "訂婚宴遭渣男背叛，落難千金隨手拉個外賣員領證，誰料他竟是掌控全球經濟命脈的隱世財閥繼承人！",
@@ -672,152 +532,74 @@
                     title: "第1集：訂婚宴退婚，隨手拉外賣員領證",
                     synopsis: "渣男未婚夫顧明軒當眾羞辱蘇清顏並宣布退婚，蘇清顏霸氣拉住路過的外賣員陸沉閃婚，全場嘲諷，卻不知陸沉已暗中撥通百億收購電話。",
                     shots: [
-                        {
-                            id: "s1",
-                            shotType: "特寫鏡頭 (ECU)",
-                            mood: "💔",
-                            themeColor: "crimson",
-                            visual: "奢華水晶吊燈下，一份燙金退婚協議被狠狠甩在蘇清顏臉前，紅酒濺濕她的白色禮服裙擺。",
-                            speaker: "顧明軒",
-                            dialogue: "蘇清顏，蘇家已經破產了，你現在連給我提鞋都不配！這婚，退了！",
-                            sfx: "重低音衝擊 + 玻璃碎裂聲"
-                        },
-                        {
-                            id: "s2",
-                            shotType: "中近景 (MCU)",
-                            mood: "🔥",
-                            themeColor: "amber",
-                            visual: "蘇清顏冷笑一聲，毫不猶豫撕碎協議，轉身一把抓住剛提著外賣箱走進宴會廳的陸沉衣領。",
-                            speaker: "蘇清顏",
-                            dialogue: "退婚？求之不得！今天我就算嫁給這個送外賣的，也比你這渣男強百倍！",
-                            sfx: "燃向節奏鼓點切入"
-                        },
-                        {
-                            id: "s3",
-                            shotType: "過肩鏡頭 (OTS)",
-                            mood: "😏",
-                            themeColor: "purple",
-                            visual: "陸沉摘下頭盔，露出一張帥得令人窒息的冷峻面龐，眼神深邃地看著蘇清顏，嘴角微揚。",
-                            speaker: "陸沉",
-                            dialogue: "蘇小姐，想清楚了？嫁給我，可就沒有後悔藥吃了。",
-                            sfx: "低沉大提琴弦樂 + 心跳聲"
-                        },
-                        {
-                            id: "s4",
-                            shotType: "仰拍特寫 (Low Angle)",
-                            mood: "👑",
-                            themeColor: "gold",
-                            visual: "宴會廳大門被保鏢轟然推開，全球首富管家帶著十二名黑衣保鏢單膝跪地，高舉黑金權杖。",
-                            speaker: "財閥大管家",
-                            dialogue: "少主！全球百億財團已按您的吩咐，全面封殺顧氏集團！",
-                            sfx: "史詩級交響樂高潮卡點"
-                        }
+                        { id: "s1", shotType: "特寫鏡頭 (ECU)", mood: "💔", themeColor: "crimson", visual: "奢華水晶吊燈下，一份燙金退婚協議被狠狠甩在蘇清顏臉前，紅酒濺濕她的白色禮服裙擺。", speaker: "顧明軒", dialogue: "蘇清顏，蘇家已經破產了，你現在連給我提鞋都不配！這婚，退了！", sfx: "重低音衝擊 + 玻璃碎裂聲" },
+                        { id: "s2", shotType: "中近景 (MCU)", mood: "🔥", themeColor: "amber", visual: "蘇清顏冷笑一聲，毫不猶豫撕碎協議，轉身一把抓住剛提著外賣箱走進宴會廳的陸沉衣領。", speaker: "蘇清顏", dialogue: "退婚？求之不得！今天就算嫁給送外賣的，也比你這渣男強百倍！", sfx: "燃向節奏鼓點切入" },
+                        { id: "s3", shotType: "過肩鏡頭 (OTS)", mood: "😏", themeColor: "purple", visual: "陸沉摘下頭盔，露出一張帥得令人窒息的冷峻面龐，眼神深邃地看著蘇清顏。", speaker: "陸沉", dialogue: "蘇小姐，想清楚了？嫁給我，可就沒有後悔藥吃了。", sfx: "低沉大提琴弦樂 + 心跳聲" },
+                        { id: "s4", shotType: "仰拍特寫 (Low Angle)", mood: "👑", themeColor: "gold", visual: "宴會廳大門被保鏢轟然推開，全球首富管家帶著十二名黑衣保鏢單膝跪地。", speaker: "財閥大管家", dialogue: "少主！全球百億財團已按您的吩咐，全面封殺顧氏集團！", sfx: "史詩級交響樂高潮卡點" }
                     ]
                 },
                 {
                     epNumber: 2,
                     title: "第2集：民政局閃婚，極品親戚上門搶房",
-                    synopsis: "兩人剛領完結婚證，蘇家繼母就帶著惡毒妹妹上門搶奪蘇清顏母親留下的別墅，陸沉一個眼神讓地產大亨親自前來清場。",
+                    synopsis: "兩人剛領完結婚證，蘇家繼母就帶著惡毒妹妹上門搶奪別墅，陸沉一個眼神讓地產大亨親自前來清場。",
                     shots: [
-                        {
-                            id: "s5",
-                            shotType: "近景 (CU)",
-                            mood: "💍",
-                            themeColor: "pink",
-                            visual: "陽光灑在民政局門口，兩本鮮紅的結婚證並排舉起，陸沉悄悄將一枚價值連城的粉鑽戴在蘇清顏無名指上。",
-                            speaker: "陸沉",
-                            dialogue: "陸太太，從今天起，天塌下來有我替你頂著。",
-                            sfx: "浪漫鋼琴旋律 + 閃光燈音效"
-                        },
-                        {
-                            id: "s6",
-                            shotType: "推鏡頭 (Dolly In)",
-                            mood: "😡",
-                            themeColor: "crimson",
-                            visual: "蘇家別墅門口，繼母指揮搬家公司把蘇清顏的行李往外扔，一臉得意囂張。",
-                            speaker: "繼母王梅",
-                            dialogue: "聽說你嫁了個送外賣的窮酸鬼？這棟別墅以後歸我女兒了，趕緊滾！",
-                            sfx: "刺耳摩擦聲 + 緊張弦樂"
-                        },
-                        {
-                            id: "s7",
-                            shotType: "全景 (WS)",
-                            mood: "🚁",
-                            themeColor: "gold",
-                            visual: "轟鳴聲響徹雲霄，三架私人直升機盤旋在別墅上空，地產界泰斗滿頭大汗地從勞斯萊斯跑下來。",
-                            speaker: "地產泰斗",
-                            dialogue: "誰敢動陸夫人一根汗毛？！整片半山別墅區剛被陸少全款買下送給夫人了！",
-                            sfx: "直升機轟鳴 + 震撼反轉音效"
-                        }
+                        { id: "s5", shotType: "近景 (CU)", mood: "💍", themeColor: "pink", visual: "陽光灑在民政局門口，兩本鮮紅的結婚證並排舉起，陸沉將粉鑽戴在蘇清顏指上。", speaker: "陸沉", dialogue: "陸太太，從今天起，天塌下來有我替你頂著。", sfx: "浪漫鋼琴旋律" },
+                        { id: "s6", shotType: "推鏡頭 (Dolly In)", mood: "😡", themeColor: "crimson", visual: "蘇家別墅門口，繼母指揮搬家公司把蘇清顏的行李往外扔，一臉得意囂張。", speaker: "繼母王梅", dialogue: "這棟別墅以後歸我女兒了，趕緊帶著你的窮鬼老公滾！", sfx: "緊張弦樂" },
+                        { id: "s7", shotType: "全景 (WS)", mood: "🚁", themeColor: "gold", visual: "三架私人直升機盤旋在別墅上空，地產界泰斗滿頭大汗跑來鞠躬。", speaker: "地產泰斗", dialogue: "誰敢動陸夫人一根汗毛？！整片半山別墅區剛被陸少全款買下送給夫人了！", sfx: "震撼反轉音效" }
                     ]
                 },
                 {
                     epNumber: 3,
                     title: "第3集：頂級拍賣會打臉，馬甲徹底曝光",
-                    synopsis: "渣男與綠茶妹妹在慈善拍賣會上嘲笑蘇清顏買不起禮服，陸沉直接點天燈包場，當眾揭開千億繼承人身份。",
+                    synopsis: "渣男與綠茶妹妹在拍賣會嘲笑蘇清顏，陸沉直接點天燈包場，當眾揭開千億繼承人身份。",
                     shots: [
-                        {
-                            id: "s8",
-                            shotType: "中景 (MS)",
-                            mood: "👗",
-                            themeColor: "purple",
-                            visual: "拍賣會現場，蘇清顏挽著換上高定西裝的陸沉步入紅毯，氣場全開，令全場賓客驚豔。",
-                            speaker: "綠茶妹妹",
-                            dialogue: "姐夫這身西裝租一天不少錢吧？等會兒千萬別亂舉牌，賠不起可就丟人了！",
-                            sfx: "宴會嘈雜聲突然安靜"
-                        },
-                        {
-                            id: "s9",
-                            shotType: "特寫鏡頭 (ECU)",
-                            mood: "💎",
-                            themeColor: "amber",
-                            visual: "拍賣師剛喊出壓軸海洋之心項鍊起拍價一億，陸沉慢條斯理地舉起象徵無限額度的黑金卡。",
-                            speaker: "陸沉",
-                            dialogue: "不用喊了，今晚全場所有拍品，我點天燈，全包了。",
-                            sfx: "全場倒吸涼氣 + 霸氣重音"
-                        },
-                        {
-                            id: "s10",
-                            shotType: "環繞鏡頭 (360° Arc)",
-                            mood: "🥂",
-                            themeColor: "gold",
-                            visual: "大螢幕突然亮起全球財閥繼承人加冕直播，畫面中正是陸沉！渣男癱軟在地，陸沉溫柔吻上蘇清顏額頭。",
-                            speaker: "蘇清顏",
-                            dialogue: "陸先生，你到底還有多少驚喜是我不知道的？",
-                            sfx: "華麗高潮配樂 + 掌聲雷動"
-                        }
+                        { id: "s8", shotType: "中景 (MS)", mood: "👗", themeColor: "purple", visual: "拍賣會現場，蘇清顏挽著換上高定西裝的陸沉步入紅毯，氣場全開。", speaker: "綠茶妹妹", dialogue: "這身西裝租一天不少錢吧？等會兒千萬別亂舉牌丟人現眼！", sfx: "宴會嘈雜聲突然安靜" },
+                        { id: "s9", shotType: "特寫鏡頭 (ECU)", mood: "💎", themeColor: "amber", visual: "拍賣師剛喊出壓軸項鍊起拍價一億，陸沉慢條斯理舉起黑金卡。", speaker: "陸沉", dialogue: "不用喊了，今晚全場所有拍品，我點天燈，全包了。", sfx: "霸氣重音" },
+                        { id: "s10", shotType: "環繞鏡頭 (360° Arc)", mood: "🥂", themeColor: "gold", visual: "大螢幕亮起全球財閥繼承人加冕直播，渣男癱軟在地。", speaker: "蘇清顏", dialogue: "陸先生，你到底還有多少驚喜是我不知道的？", sfx: "華麗高潮配樂" }
                     ]
                 }
             ]
         };
 
-        // ==========================================
-        // 2. INITIALIZATION & UI EVENT LISTENERS
-        // ==========================================
-        window.onload = function () {
+        let dramaData = JSON.parse(JSON.stringify(defaultSampleData));
+
+        function initStudio() {
             setupGenreButtons();
             setupEpisodeSlider();
             checkVideoRecordingSupport();
             renderAll();
-        };
+        }
 
-        function checkVideoRecordingSupport() {
-            const badge = document.getElementById('renderSupportBadge');
-            const btn = document.getElementById('renderVideoBtn');
-            const hasMediaRecorder = typeof window.MediaRecorder !== 'undefined';
-            const testCanvas = document.createElement('canvas');
-            const hasCaptureStream = typeof testCanvas.captureStream === 'function';
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initStudio);
+        } else {
+            initStudio();
+        }
 
-            if (!hasMediaRecorder || !hasCaptureStream) {
-                if (badge) {
-                    badge.textContent = "瀏覽器不支援錄製";
-                    badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30";
-                }
-                if (btn) {
-                    btn.disabled = true;
-                }
-                showToast("您的瀏覽器目前不支援 Canvas captureStream 或 MediaRecorder 影片錄製，仍可使用劇本與預覽功能。", "error");
-            }
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const styles = {
+                success: 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200',
+                error: 'bg-rose-950/90 border-rose-500/50 text-rose-200',
+                info: 'bg-studio-850/95 border-purple-500/50 text-purple-200'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-400',
+                info: 'fa-sparkles text-amber-400'
+            };
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-md text-xs sm:text-sm font-medium transition-all duration-300 ${styles[type] || styles.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
         }
 
         function setupGenreButtons() {
@@ -837,623 +619,79 @@
             const label = document.getElementById('episodeCountLabel');
             const presetButtons = document.querySelectorAll('.ep-preset-btn');
 
-            function getEpisodeTierLabel(val) {
-                if (val === 1) return "1 集 (單集高能反轉)";
-                if (val <= 3) return `${val} 集 (精華短篇節奏)`;
-                if (val <= 5) return `${val} 集 (標準起承轉合)`;
-                if (val <= 12) return `${val} 集 (中篇高密度爽劇)`;
-                if (val <= 20) return `${val} 集 (長篇多線反轉)`;
-                return `${val} 集 (完整爆款季播)`;
-            }
-
             function syncEpisodeCount(rawVal) {
                 let val = parseInt(rawVal, 10);
                 if (isNaN(val)) val = 5;
                 val = Math.max(1, Math.min(30, val));
-
                 slider.value = val;
                 numInput.value = val;
-                label.textContent = getEpisodeTierLabel(val);
-
+                label.textContent = `${val} 集`;
                 presetButtons.forEach(btn => {
                     const btnEp = parseInt(btn.getAttribute('data-ep'), 10);
-                    if (btnEp === val) {
-                        btn.className = "ep-preset-btn py-1 rounded-lg bg-neon-purple/30 border border-purple-400 text-[11px] font-bold text-white transition";
-                    } else {
-                        btn.className = "ep-preset-btn py-1 rounded-lg bg-studio-800 hover:bg-studio-700 border border-white/10 text-[11px] font-semibold text-gray-300 transition";
-                    }
+                    btn.className = btnEp === val
+                        ? "ep-preset-btn py-1 rounded-lg bg-neon-purple/30 border border-purple-400 text-[11px] font-bold text-white transition"
+                        : "ep-preset-btn py-1 rounded-lg bg-studio-800 hover:bg-studio-700 border border-white/10 text-[11px] font-semibold text-gray-300 transition";
                 });
             }
 
             slider.addEventListener('input', (e) => syncEpisodeCount(e.target.value));
             numInput.addEventListener('change', (e) => syncEpisodeCount(e.target.value));
             presetButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    syncEpisodeCount(btn.getAttribute('data-ep'));
-                });
+                btn.addEventListener('click', () => syncEpisodeCount(btn.getAttribute('data-ep')));
             });
-
             syncEpisodeCount(slider.value);
         }
-// ... existing code ... -->
-        // ==========================================
-        // 3. GEMINI API INTEGRATION (MULTI-BATCH & CONTINUATION)
-        // ==========================================
-        const BATCH_SIZE = 5;
 
-        function buildGeminiSystemPrompt() {
-            return `你是一位頂尖的華語爆款微短劇（抖音、快手、TikTok、ReelShort 風格）金牌編劇與分鏡導演。
-請根據使用者提供的類型、集數區間、主角設定與核心衝突，創作節奏極快、反轉密集、情緒張力拉滿的直屏短劇劇本與分鏡表。
-規則：
-1. 必須使用「繁體中文」撰寫。
-2. 每集設計 3 個高能分鏡（shots），第一鏡必須是極具視覺衝擊的「黃金3秒鉤子」，最後一鏡必須是「懸念卡點」。
-3. shotType 請使用專業影視術語（例如：特寫鏡頭 (ECU)、中近景 (MCU)、仰拍特寫 (Low Angle)、推鏡頭 (Dolly In)、全景 (WS)、過肩鏡頭 (OTS)）。
-4. mood 請提供 1 個最貼合該鏡頭情緒的 Emoji（例如：🔥、💔、👑、😱、😏、💍）。
-5. themeColor 請從以下五個英文單字中擇一：crimson, amber, purple, gold, pink。
-6. 嚴格依照指定的起始與結束集數編號（epNumber）生成，確保劇情連貫、層層遞進、不重複橋段。`;
-        }
-
-        function buildGeminiPayload(userQuery, includeMeta = true) {
-            const episodeItemSchema = {
-                type: "OBJECT",
-                properties: {
-                    epNumber: { type: "INTEGER" },
-                    title: { type: "STRING", description: "例如：第1集：..." },
-                    synopsis: { type: "STRING", description: "本集劇情大綱與結尾卡點說明" },
-                    shots: {
-                        type: "ARRAY",
-                        items: {
-                            type: "OBJECT",
-                            properties: {
-                                shotType: { type: "STRING" },
-                                mood: { type: "STRING" },
-                                themeColor: { type: "STRING" },
-                                visual: { type: "STRING", description: "具體畫面構圖與人物動作描述" },
-                                speaker: { type: "STRING", description: "說話角色或旁白" },
-                                dialogue: { type: "STRING", description: "高張力台詞對白" },
-                                sfx: { type: "STRING", description: "情緒配樂與音效提示" }
-                            },
-                            required: ["shotType", "mood", "themeColor", "visual", "speaker", "dialogue", "sfx"]
-                        }
-                    }
-                },
-                required: ["epNumber", "title", "synopsis", "shots"]
-            };
-
-            const schemaProperties = {
-                episodes: {
-                    type: "ARRAY",
-                    items: episodeItemSchema
+        function checkVideoRecordingSupport() {
+            const badge = document.getElementById('renderSupportBadge');
+            const btn = document.getElementById('renderVideoBtn');
+            const testCanvas = document.createElement('canvas');
+            if (typeof window.MediaRecorder === 'undefined' || typeof testCanvas.captureStream !== 'function') {
+                if (badge) {
+                    badge.textContent = "瀏覽器不支援錄製";
+                    badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30";
                 }
-            };
-            const requiredFields = ["episodes"];
-
-            if (includeMeta) {
-                schemaProperties.title = { type: "STRING", description: "吸睛的爆款短劇劇名，加上書名號" };
-                schemaProperties.genre = { type: "STRING" };
-                schemaProperties.logline = { type: "STRING", description: "一句話核心賣點" };
-                schemaProperties.characters = {
-                    type: "ARRAY",
-                    items: {
-                        type: "OBJECT",
-                        properties: {
-                            name: { type: "STRING" },
-                            role: { type: "STRING" },
-                            desc: { type: "STRING" }
-                        },
-                        required: ["name", "role", "desc"]
-                    }
-                };
-                requiredFields.unshift("title", "genre", "logline", "characters");
+                if (btn) btn.disabled = true;
             }
-
-            return {
-                contents: [{ parts: [{ text: userQuery }] }],
-                systemInstruction: {
-                    parts: [{ text: buildGeminiSystemPrompt() }]
-                },
-                generationConfig: {
-                    responseMimeType: "application/json",
-                    responseSchema: {
-                        type: "OBJECT",
-                        properties: schemaProperties,
-                        required: requiredFields
-                    }
-                }
-            };
-        }
-
-        async function generateDramaScript() {
-            const totalTargetEpisodes = parseInt(document.getElementById('episodeCount').value, 10) || 5;
-            const protagonist = document.getElementById('protagonistInput').value.trim();
-            const conflict = document.getElementById('conflictInput').value.trim();
-
-            if (!protagonist || !conflict) {
-                showToast("請先填寫主角人設與核心衝突再生成喔！", "error");
-                return;
-            }
-
-            stopPlaySim();
-
-            const loadingOverlay = document.getElementById('loadingOverlay');
-            const loadingText = document.getElementById('loadingStatusText');
-            loadingOverlay.classList.remove('hidden');
-            loadingOverlay.classList.add('flex');
-
-            const apiKey = "";
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-            let assembledDrama = null;
-            const totalBatches = Math.ceil(totalTargetEpisodes / BATCH_SIZE);
-
-            try {
-                for (let batchIdx = 0; batchIdx < totalBatches; batchIdx++) {
-                    const startEp = batchIdx * BATCH_SIZE + 1;
-                    const endEp = Math.min((batchIdx + 1) * BATCH_SIZE, totalTargetEpisodes);
-                    const isFirstBatch = batchIdx === 0;
-
-                    loadingText.textContent = totalBatches > 1
-                        ? `多集分段生成中：正在編寫第 ${startEp}～${endEp} 集（共 ${totalTargetEpisodes} 集，第 ${batchIdx + 1}/${totalBatches} 批次）...`
-                        : `正在構思爆款吸睛劇名、前 3 秒黃金鉤子與第 1～${endEp} 集分鏡腳本...`;
-
-                    let userQuery = "";
-                    if (isFirstBatch) {
-                        userQuery = `短劇類型：${selectedGenre}
-全劇預計總集數：共 ${totalTargetEpisodes} 集
-本批次請生成：第 ${startEp} 集 到 第 ${endEp} 集（共 ${endEp - startEp + 1} 集）
-主角設定：${protagonist}
-核心衝突與開篇鉤子：${conflict}
-
-請生成短劇總企劃、角色卡，以及第 ${startEp} 至 ${endEp} 集的完整分鏡腳本。`;
-                    } else {
-                        const prevSummary = assembledDrama.episodes
-                            .slice(-3)
-                            .map(ep => `第${ep.epNumber}集《${ep.title}》：${ep.synopsis}`)
-                            .join('\n');
-
-                        userQuery = `短劇劇名：${assembledDrama.title}
-短劇類型：${selectedGenre}
-全劇預計總集數：共 ${totalTargetEpisodes} 集
-主角設定：${protagonist}
-前情提要（最近幾集劇情與卡點）：
-${prevSummary}
-
-請緊接上述劇情與結尾懸念，繼續編寫「第 ${startEp} 集 到 第 ${endEp} 集」（共 ${endEp - startEp + 1} 集）的高能反轉分鏡腳本！`;
-                    }
-
-                    const payload = buildGeminiPayload(userQuery, isFirstBatch);
-                    const result = await fetchWithExponentialBackoff(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-
-                    const candidateText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-                    if (!candidateText) {
-                        throw new Error(`第 ${startEp}~${endEp} 集回傳內容為空`);
-                    }
-
-                    const parsed = JSON.parse(candidateText);
-
-                    if (isFirstBatch) {
-                        assembledDrama = {
-                            title: parsed.title || `《${selectedGenre}：絕地反擊風暴》`,
-                            genre: selectedGenre,
-                            logline: parsed.logline || conflict,
-                            characters: parsed.characters || [],
-                            episodes: []
-                        };
-                    }
-
-                    if (Array.isArray(parsed.episodes)) {
-                        parsed.episodes.forEach((ep, idx) => {
-                            const epNum = startEp + idx;
-                            ep.epNumber = epNum;
-                            if (!ep.title || !ep.title.includes(`第${epNum}集`)) {
-                                ep.title = `第${epNum}集：${(ep.title || '高能反轉對決').replace(/^第\d+集[：:]?\s*/, '')}`;
-                            }
-                            if (Array.isArray(ep.shots)) {
-                                ep.shots.forEach((shot, sIdx) => {
-                                    shot.id = `shot_${Date.now()}_${epNum}_${sIdx}`;
-                                });
-                            }
-                            assembledDrama.episodes.push(ep);
-                        });
-                    }
-                }
-
-                if (!assembledDrama || assembledDrama.episodes.length === 0) {
-                    throw new Error("未成功解析任何集數");
-                }
-
-                dramaData = assembledDrama;
-                currentEpisodeIdx = 0;
-                currentShotIdx = 0;
-                renderAll();
-                showToast(`✨ 已成功生成全劇共 ${dramaData.episodes.length} 集高能短劇劇本！`, "success");
-
-            } catch (error) {
-                console.error("Generation error:", error);
-                if (assembledDrama && assembledDrama.episodes.length > 0) {
-                    // Fill remaining episodes locally so user still gets full requested count
-                    const currentLen = assembledDrama.episodes.length;
-                    const fallbackRemaining = buildLocalEpisodesRange(currentLen + 1, totalTargetEpisodes, selectedGenre, protagonist, conflict);
-                    assembledDrama.episodes.push(...fallbackRemaining);
-                    dramaData = assembledDrama;
-                    currentEpisodeIdx = 0;
-                    currentShotIdx = 0;
-                    renderAll();
-                    showToast(`已生成前 ${currentLen} 集 AI 劇本，並自動補齊至共 ${totalTargetEpisodes} 集！`, "info");
-                } else {
-                    showToast("AI 生成遇到一點小波動，已為您切換至本地智能多集劇本引擎！", "info");
-                    generateFallbackLocalScript(totalTargetEpisodes, protagonist, conflict);
-                }
-            } finally {
-                loadingOverlay.classList.add('hidden');
-                loadingOverlay.classList.remove('flex');
-            }
-        }
-
-        async function continueDramaEpisodes(extraCount = 5) {
-            const currentTotal = dramaData.episodes.length;
-            const startEp = currentTotal + 1;
-            const endEp = currentTotal + extraCount;
-
-            stopPlaySim();
-
-            const loadingOverlay = document.getElementById('loadingOverlay');
-            const loadingText = document.getElementById('loadingStatusText');
-            loadingOverlay.classList.remove('hidden');
-            loadingOverlay.classList.add('flex');
-            loadingText.textContent = `AI 編劇正在緊接第 ${currentTotal} 集卡點，續寫第 ${startEp}～${endEp} 集高潮劇情...`;
-
-            const apiKey = "";
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-            const recentEpisodes = dramaData.episodes
-                .slice(-3)
-                .map(ep => `第${ep.epNumber}集《${ep.title}》：${ep.synopsis}`)
-                .join('\n');
-
-            const charSummary = dramaData.characters
-                .map(c => `${c.name}（${c.role}）：${c.desc}`)
-                .join('；');
-
-            const userQuery = `短劇劇名：${dramaData.title}
-短劇類型：${dramaData.genre}
-核心賣點：${dramaData.logline}
-角色設定：${charSummary}
-目前已有 ${currentTotal} 集，最近幾集劇情如下：
-${recentEpisodes}
-
-請緊接第 ${currentTotal} 集的結尾懸念，繼續創作「第 ${startEp} 集 到 第 ${endEp} 集」（共 ${extraCount} 集）的全新高能反轉分鏡腳本，矛盾衝突要進一步升級！`;
-
-            try {
-                const payload = buildGeminiPayload(userQuery, false);
-                const result = await fetchWithExponentialBackoff(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                const candidateText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-                if (!candidateText) throw new Error("續寫回傳為空");
-
-                const parsed = JSON.parse(candidateText);
-                if (!Array.isArray(parsed.episodes) || parsed.episodes.length === 0) {
-                    throw new Error("未解析出續寫集數");
-                }
-
-                parsed.episodes.forEach((ep, idx) => {
-                    const epNum = startEp + idx;
-                    ep.epNumber = epNum;
-                    if (!ep.title || !ep.title.includes(`第${epNum}集`)) {
-                        ep.title = `第${epNum}集：${(ep.title || '衝突再度升級').replace(/^第\d+集[：:]?\s*/, '')}`;
-                    }
-                    if (Array.isArray(ep.shots)) {
-                        ep.shots.forEach((shot, sIdx) => {
-                            shot.id = `shot_${Date.now()}_${epNum}_${sIdx}`;
-                        });
-                    }
-                    dramaData.episodes.push(ep);
-                });
-
-                currentEpisodeIdx = startEp - 1;
-                currentShotIdx = 0;
-                renderAll();
-                showToast(`🔥 已成功續寫第 ${startEp}～${dramaData.episodes.length} 集（目前全劇共 ${dramaData.episodes.length} 集）！`, "success");
-
-            } catch (err) {
-                console.error("Continuation error:", err);
-                const localNext = buildLocalEpisodesRange(
-                    startEp,
-                    endEp,
-                    dramaData.genre,
-                    dramaData.characters[0]?.desc || "核心主角",
-                    dramaData.logline
-                );
-                dramaData.episodes.push(...localNext);
-                currentEpisodeIdx = startEp - 1;
-                currentShotIdx = 0;
-                renderAll();
-                showToast(`已為您接續生成第 ${startEp}～${endEp} 集（共 ${dramaData.episodes.length} 集）！`, "info");
-            } finally {
-                loadingOverlay.classList.add('hidden');
-                loadingOverlay.classList.remove('flex');
-            }
-        }
-
-        function buildLocalEpisodesRange(startEp, endEp, genre, protagonist, conflict) {
-            const plotTwists = [
-                "身份危機初現！反派聯手設局陷害",
-                "當眾反轉打臉！神秘底牌震驚全場",
-                "幕後黑手浮出水面，感情線急速升溫",
-                "拍賣會/宴會巔峰對決，豪擲千億碾壓",
-                "真相大白！舊怨清算與全新危機降臨"
-            ];
-            const episodes = [];
-            for (let i = startEp; i <= endEp; i++) {
-                const twistTitle = plotTwists[(i - 1) % plotTwists.length];
-                episodes.push({
-                    epNumber: i,
-                    title: `第${i}集：${twistTitle}`,
-                    synopsis: `第 ${i} 集高能推進：圍繞「${conflict.slice(0, 26)}...」展開新一輪交鋒，結尾留下強烈懸念卡點。`,
-                    shots: [
-                        {
-                            id: `fb_${Date.now()}_${i}_1`,
-                            shotType: "特寫鏡頭 (ECU)",
-                            mood: "⚡",
-                            themeColor: "crimson",
-                            visual: `緊扣「${genre}」氛圍，鏡頭急速推向主角冷冽的雙眼，現場氣氛劍拔弩張。`,
-                            speaker: dramaData.characters?.[0]?.name || "主角",
-                            dialogue: i === 1 ? "你們真以為，我還是任人宰割的軟柿子嗎？" : `第 ${i} 局才剛剛開始，誰笑到最後還不一定！`,
-                            sfx: "重低音衝擊 + 心跳加速"
-                        },
-                        {
-                            id: `fb_${Date.now()}_${i}_2`,
-                            shotType: "中近景 (MCU)",
-                            mood: "🔥",
-                            themeColor: "amber",
-                            visual: `對手一臉得意地步步緊逼，卻沒注意到主角早已佈下天羅地網。`,
-                            speaker: dramaData.characters?.[1]?.name || "對手",
-                            dialogue: "這次我看你還能搬出什麼救兵，乖乖認輸吧！",
-                            sfx: "緊張弦樂快速推進"
-                        },
-                        {
-                            id: `fb_${Date.now()}_${i}_3`,
-                            shotType: "仰拍特寫 (Low Angle)",
-                            mood: "👑",
-                            themeColor: "gold",
-                            visual: `關鍵證據與神秘權杖同時亮相，全場燈光聚焦，眾人震驚得鴉雀無聲。`,
-                            speaker: "神秘助理",
-                            dialogue: "全場肅靜！真正的幕後主宰已經親臨現場！",
-                            sfx: "史詩級交響樂高潮卡點"
-                        }
-                    ]
-                });
-            }
-            return episodes;
-        }
-
-        // Custom Toast Notification (Never uses alert())
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            
-            const styles = {
-                success: 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200',
-                error: 'bg-rose-950/90 border-rose-500/50 text-rose-200',
-                info: 'bg-studio-850/95 border-purple-500/50 text-purple-200'
-            };
-            const icons = {
-                success: 'fa-circle-check text-emerald-400',
-                error: 'fa-circle-exclamation text-rose-400',
-                info: 'fa-sparkles text-amber-400'
-            };
-
-            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-md text-xs sm:text-sm font-medium transition-all duration-300 transform translate-x-0 ${styles[type] || styles.info}`;
-            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${message}</span>`;
-            
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateX(20px)';
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
         }
 
         // ==========================================
-        // 3. GEMINI API INTEGRATION (STRUCTURED JSON)
+        // RENDER UI FUNCTIONS
         // ==========================================
-        async function generateDramaScript() {
-            const epCount = parseInt(document.getElementById('episodeCount').value, 10);
-            const protagonist = document.getElementById('protagonistInput').value.trim();
-            const conflict = document.getElementById('conflictInput').value.trim();
+        function renderAll() {
+            document.getElementById('dramaTitleInput').value = dramaData.title || '';
+            document.getElementById('dramaLoglineInput').value = dramaData.logline || '';
+            const genreIconMap = { '霸道總裁': '👑', '重生復仇': '🔥', '甜寵戀愛': '💘', '懸疑反轉': '🕵️', '職場逆襲': '💼', '古裝穿越': '🏮' };
+            document.getElementById('genreBadge').textContent = `${genreIconMap[dramaData.genre] || '🎬'} ${dramaData.genre}`;
 
-            if (!protagonist || !conflict) {
-                showToast("請先填寫主角人設與核心衝突再生成喔！", "error");
-                return;
-            }
-
-            // Stop simulator playback if running
-            stopPlaySim();
-
-            // Show Loading Overlay
-            const loadingOverlay = document.getElementById('loadingOverlay');
-            const loadingText = document.getElementById('loadingStatusText');
-            loadingOverlay.classList.remove('hidden');
-            loadingOverlay.classList.add('flex');
-
-            const statusMessages = [
-                "正在構思爆款吸睛劇名與前 3 秒黃金鉤子...",
-                "正在編排反轉打臉情節與角色張力...",
-                "正在拆解 9:16 直屏分鏡景別、視覺調度與音效提示..."
-            ];
-            let msgIdx = 0;
-            const statusInterval = setInterval(() => {
-                msgIdx = (msgIdx + 1) % statusMessages.length;
-                loadingText.textContent = statusMessages[msgIdx];
-            }, 1800);
-
-            const systemPrompt = `你是一位頂尖的華語爆款微短劇（抖音、快手、TikTok、ReelShort 風格）金牌編劇與分鏡導演。
-請根據使用者提供的類型、集數、主角設定與核心衝突，創作一部節奏極快、反轉密集、情緒張力拉滿的直屏短劇劇本與分鏡表。
-規則：
-1. 必須使用「繁體中文」撰寫。
-2. 每集設計 3 到 4 個高能分鏡（shots），第一鏡必須是極具視覺衝擊的「黃金3秒鉤子」，最後一鏡必須是「懸念卡點」。
-3. shotType 請使用專業影視術語（例如：特寫鏡頭 (ECU)、中近景 (MCU)、仰拍特寫 (Low Angle)、推鏡頭 (Dolly In)、全景 (WS)、過肩鏡頭 (OTS)）。
-4. mood 請提供 1 個最貼合該鏡頭情緒的 Emoji（例如：🔥、💔、👑、😱、😏、💍）。
-5. themeColor 請從以下五個英文單字中擇一：crimson, amber, purple, gold, pink。`;
-
-            const userQuery = `短劇類型：${selectedGenre}
-集數：共 ${epCount} 集
-主角設定：${protagonist}
-核心衝突與開篇鉤子：${conflict}
-
-請生成完整的短劇企劃、角色卡與每集的詳細分鏡腳本。`;
-
-            const payload = {
-                contents: [{ parts: [{ text: userQuery }] }],
-                systemInstruction: {
-                    parts: [{ text: systemPrompt }]
-                },
-                generationConfig: {
-                    responseMimeType: "application/json",
-                    responseSchema: {
-                        type: "OBJECT",
-                        properties: {
-                            title: { type: "STRING", description: "吸睛的爆款短劇劇名，加上書名號" },
-                            genre: { type: "STRING" },
-                            logline: { type: "STRING", description: "一句話核心賣點" },
-                            characters: {
-                                type: "ARRAY",
-                                items: {
-                                    type: "OBJECT",
-                                    properties: {
-                                        name: { type: "STRING" },
-                                        role: { type: "STRING" },
-                                        desc: { type: "STRING" }
-                                    },
-                                    required: ["name", "role", "desc"]
-                                }
-                            },
-                            episodes: {
-                                type: "ARRAY",
-                                items: {
-                                    type: "OBJECT",
-                                    properties: {
-                                        epNumber: { type: "INTEGER" },
-                                        title: { type: "STRING", description: "例如：第1集：..." },
-                                        synopsis: { type: "STRING", description: "本集劇情大綱與結尾卡點說明" },
-                                        shots: {
-                                            type: "ARRAY",
-                                            items: {
-                                                type: "OBJECT",
-                                                properties: {
-                                                    shotType: { type: "STRING" },
-                                                    mood: { type: "STRING" },
-                                                    themeColor: { type: "STRING" },
-                                                    visual: { type: "STRING", description: "具體畫面構圖與人物動作描述" },
-                                                    speaker: { type: "STRING", description: "說話角色或旁白" },
-                                                    dialogue: { type: "STRING", description: "高張力台詞對白" },
-                                                    sfx: { type: "STRING", description: "情緒配樂與音效提示" }
-                                                },
-                                                required: ["shotType", "mood", "themeColor", "visual", "speaker", "dialogue", "sfx"]
-                                            }
-                                        }
-                                    },
-                                    required: ["epNumber", "title", "synopsis", "shots"]
-                                }
-                            }
-                        },
-                        required: ["title", "genre", "logline", "characters", "episodes"]
-                    }
-                }
-            };
-
-            const apiKey = ""; // Canvas runtime automatically injects API key when empty
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-            try {
-                const result = await fetchWithExponentialBackoff(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                const candidateText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-                if (!candidateText) {
-                    throw new Error("API 回傳內容為空");
-                }
-
-                const parsed = JSON.parse(candidateText);
-                
-                // Normalize IDs and ensure valid structure
-                parsed.genre = selectedGenre;
-                if (parsed.episodes && parsed.episodes.length > 0) {
-                    parsed.episodes.forEach((ep, eIdx) => {
-                        ep.epNumber = eIdx + 1;
-                        if (ep.shots) {
-                            ep.shots.forEach((shot, sIdx) => {
-                                shot.id = `shot_${Date.now()}_${eIdx}_${sIdx}`;
-                            });
-                        }
-                    });
-                }
-
-                dramaData = parsed;
-                currentEpisodeIdx = 0;
-                currentShotIdx = 0;
-                renderAll();
-                showToast("✨ 爆款短劇劇本與分鏡生成成功！", "success");
-
-            } catch (error) {
-                console.error("Generation error:", error);
-                showToast("AI 生成遇到一點小波動，已為您切換至本地智能劇本引擎！", "info");
-                generateFallbackLocalScript(epCount, protagonist, conflict);
-            } finally {
-                clearInterval(statusInterval);
-                loadingOverlay.classList.add('hidden');
-                loadingOverlay.classList.remove('flex');
-            }
+            renderCharacters();
+            renderEpisodeTabs();
+            renderStoryboardCards();
+            renderSimulator();
         }
 
-        // Exponential backoff helper for Gemini API reliability
-        async function fetchWithExponentialBackoff(url, options, maxRetries = 4) {
-            let delay = 1000;
-            for (let i = 0; i <= maxRetries; i++) {
-                try {
-                    const response = await fetch(url, options);
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-                    return await response.json();
-                } catch (err) {
-                    if (i === maxRetries) throw err;
-                    await new Promise(resolve => setTimeout(resolve, delay));
-                    delay *= 2;
-                }
-            }
+        function renderCharacters() {
+            const list = document.getElementById('characterList');
+            list.innerHTML = (dramaData.characters || []).map((c, idx) => `
+                <div class="rounded-xl bg-studio-900/90 border border-white/10 p-3 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <input type="text" value="${escapeHtml(c.name)}" oninput="updateCharacter(${idx}, 'name', this.value)" class="bg-transparent font-bold text-xs text-amber-300 outline-none w-24">
+                        <span class="text-[10px] px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 truncate">${escapeHtml(c.role)}</span>
+                    </div>
+                    <input type="text" value="${escapeHtml(c.desc)}" oninput="updateCharacter(${idx}, 'desc', this.value)" class="w-full bg-transparent text-[11px] text-gray-300 outline-none">
+                </div>
+            `).join('');
         }
 
-        // Local intelligent fallback if offline or API rate limited
-        function generateFallbackLocalScript(epCount, protagonist, conflict) {
-            const episodes = buildLocalEpisodesRange(1, epCount, selectedGenre, protagonist, conflict);
-
-            dramaData = {
-                title: `《${selectedGenre}：絕地反擊風暴》`,
-                genre: selectedGenre,
-                logline: conflict,
-                characters: [
-                    { name: "核心主角", role: `${selectedGenre}主角`, desc: protagonist.slice(0, 60) },
-                    { name: "宿命對手", role: "核心反派", desc: "處處刁難主角，最終自食惡果。" }
-                ],
-                episodes: episodes
-            };
-            currentEpisodeIdx = 0;
-            currentShotIdx = 0;
-            renderAll();
+        function updateCharacter(idx, field, val) {
+            if (dramaData.characters[idx]) dramaData.characters[idx][field] = val;
         }
-// ... existing code ... -->
+
+        function updateDramaMeta(field, val) {
+            dramaData[field] = val;
+            if (field === 'title') renderSimulator();
+        }
+
         function renderEpisodeTabs() {
             const tabsContainer = document.getElementById('episodeTabs');
             const simSwitcher = document.getElementById('simEpisodeSwitcher');
@@ -1461,9 +699,7 @@ ${recentEpisodes}
             const jumpSelect = document.getElementById('episodeJumpSelect');
             const totalEps = dramaData.episodes.length;
 
-            if (totalBadge) {
-                totalBadge.textContent = `共 ${totalEps} 集`;
-            }
+            if (totalBadge) totalBadge.textContent = `共 ${totalEps} 集`;
 
             if (jumpSelect) {
                 jumpSelect.innerHTML = dramaData.episodes.map((ep, idx) => `
@@ -1473,23 +709,20 @@ ${recentEpisodes}
                 `).join('');
             }
 
-            // Sync render range inputs max bounds
             const startEpInput = document.getElementById('renderStartEpInput');
             const endEpInput = document.getElementById('renderEndEpInput');
             if (startEpInput && endEpInput) {
                 startEpInput.max = totalEps;
                 endEpInput.max = totalEps;
-                if (parseInt(endEpInput.value, 10) > totalEps) {
-                    endEpInput.value = totalEps;
-                }
+                if (parseInt(endEpInput.value, 10) > totalEps) endEpInput.value = totalEps;
             }
-            
+
             tabsContainer.innerHTML = dramaData.episodes.map((ep, idx) => {
                 const isActive = idx === currentEpisodeIdx;
                 return `
-                    <button onclick="switchEpisode(${idx})" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1 ${
-                        isActive 
-                        ? 'bg-gradient-to-r from-neon-purple to-purple-700 text-white shadow-md shadow-purple-500/25 border border-purple-400/50' 
+                    <button type="button" onclick="switchEpisode(${idx})" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1 ${
+                        isActive
+                        ? 'bg-gradient-to-r from-neon-purple to-purple-700 text-white shadow-md border border-purple-400/50'
                         : 'bg-studio-900 text-gray-400 hover:text-gray-200 border border-white/10'
                     }">
                         <span>第 ${ep.epNumber} 集</span>
@@ -1501,7 +734,7 @@ ${recentEpisodes}
             simSwitcher.innerHTML = dramaData.episodes.map((ep, idx) => {
                 const isActive = idx === currentEpisodeIdx;
                 return `
-                    <button onclick="switchEpisode(${idx})" class="min-w-[24px] px-1.5 h-6 rounded-lg text-[11px] font-bold shrink-0 transition ${
+                    <button type="button" onclick="switchEpisode(${idx})" class="min-w-[24px] px-1.5 h-6 rounded-lg text-[11px] font-bold shrink-0 transition ${
                         isActive ? 'bg-amber-500 text-black' : 'bg-studio-800 text-gray-400 hover:text-white'
                     }">
                         ${ep.epNumber}
@@ -1513,14 +746,228 @@ ${recentEpisodes}
         function renderStoryboardCards() {
             const currentEp = dramaData.episodes[currentEpisodeIdx];
             if (!currentEp) return;
-
-            const titleInput = document.getElementById('episodeTitleInput');
-            if (titleInput) {
-                titleInput.value = currentEp.title;
-            }
+            document.getElementById('episodeTitleInput').value = currentEp.title;
             document.getElementById('episodeSynopsisInput').value = currentEp.synopsis;
             document.getElementById('shotCountBadge').textContent = `共 ${currentEp.shots.length} 個分鏡`;
-// ... existing code ... -->
+
+            const list = document.getElementById('storyboardList');
+            list.innerHTML = currentEp.shots.map((shot, sIdx) => {
+                const isCurrent = sIdx === currentShotIdx;
+                return `
+                    <div class="rounded-2xl p-4 border transition ${isCurrent ? 'bg-studio-850 border-neon-purple shadow-lg shadow-purple-500/15' : 'bg-studio-900/80 border-white/10 hover:border-white/20'} space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${isCurrent ? 'bg-neon-purple text-white' : 'bg-studio-800 text-gray-300'}">分鏡 ${sIdx + 1}</span>
+                                <input type="text" value="${escapeHtml(shot.shotType)}" oninput="updateShot(${sIdx}, 'shotType', this.value)" class="bg-studio-800/80 rounded-lg px-2 py-0.5 text-[11px] text-amber-300 font-semibold outline-none w-32">
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="selectShot(${sIdx})" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 transition">
+                                    預覽此鏡
+                                </button>
+                                <button type="button" onclick="deleteShot(${sIdx})" class="px-2 py-1 rounded-lg text-[11px] text-rose-400 hover:bg-rose-950/60 transition" title="刪除分鏡">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-gray-400 block mb-0.5">畫面調度</span>
+                            <textarea rows="2" oninput="updateShot(${sIdx}, 'visual', this.value)" class="w-full rounded-lg bg-studio-950/70 border border-white/10 p-2 text-xs text-gray-200 outline-none resize-none">${escapeHtml(shot.visual)}</textarea>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <div>
+                                <span class="text-[10px] text-gray-400 block mb-0.5">說話角色</span>
+                                <input type="text" value="${escapeHtml(shot.speaker)}" oninput="updateShot(${sIdx}, 'speaker', this.value)" class="w-full rounded-lg bg-studio-950/70 border border-white/10 px-2.5 py-1.5 text-xs text-amber-300 font-bold outline-none">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <span class="text-[10px] text-gray-400 block mb-0.5">音效提示</span>
+                                <input type="text" value="${escapeHtml(shot.sfx)}" oninput="updateShot(${sIdx}, 'sfx', this.value)" class="w-full rounded-lg bg-studio-950/70 border border-white/10 px-2.5 py-1.5 text-xs text-purple-300 outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-gray-400 block mb-0.5">台詞對白</span>
+                            <textarea rows="2" oninput="updateShot(${sIdx}, 'dialogue', this.value)" class="w-full rounded-lg bg-studio-950/70 border border-white/10 p-2 text-xs text-white font-medium outline-none resize-none">${escapeHtml(shot.dialogue)}</textarea>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSimulator() {
+            const ep = dramaData.episodes[currentEpisodeIdx];
+            if (!ep || !ep.shots.length) return;
+            if (currentShotIdx >= ep.shots.length) currentShotIdx = 0;
+            const shot = ep.shots[currentShotIdx];
+
+            const themeMap = {
+                crimson: 'from-rose-950 via-slate-900 to-red-950',
+                amber: 'from-amber-950 via-slate-900 to-orange-950',
+                purple: 'from-purple-950 via-slate-900 to-indigo-950',
+                gold: 'from-yellow-950 via-slate-900 to-amber-900',
+                pink: 'from-pink-950 via-slate-900 to-purple-950'
+            };
+            document.getElementById('simBackdrop').className = `absolute inset-0 bg-gradient-to-br ${themeMap[shot.themeColor] || themeMap.purple} transition-all duration-1000 animate-ken-burns`;
+
+            document.getElementById('simProgressBars').innerHTML = ep.shots.map((_, idx) => `
+                <div class="flex-1 h-1 rounded-full overflow-hidden bg-white/25">
+                    <div class="h-full ${idx <= currentShotIdx ? 'w-full bg-white' : 'w-0'} transition-all duration-300"></div>
+                </div>
+            `).join('');
+
+            document.getElementById('simEpisodeBadge').textContent = `第 ${ep.epNumber} 集`;
+            document.getElementById('simShotType').textContent = shot.shotType;
+            document.getElementById('simSfxText').textContent = shot.sfx;
+            document.getElementById('simMoodEmoji').textContent = shot.mood || '🎬';
+            document.getElementById('simVisualDesc').textContent = shot.visual;
+            document.getElementById('simSpeakerTag').textContent = shot.speaker;
+            document.getElementById('simDialogueText').textContent = `「${shot.dialogue}」`;
+            document.getElementById('simDramaTitle').textContent = `@爆款短劇工場 · ${dramaData.title}`;
+            document.getElementById('simShotCounter').textContent = `分鏡 ${currentShotIdx + 1} / ${ep.shots.length}`;
+        }
+
+        // ==========================================
+        // INTERACTIVE CONTROLS
+        // ==========================================
+        function switchEpisode(idx) {
+            if (idx < 0 || idx >= dramaData.episodes.length) return;
+            currentEpisodeIdx = idx;
+            currentShotIdx = 0;
+            renderEpisodeTabs();
+            renderStoryboardCards();
+            renderSimulator();
+        }
+
+        function selectShot(sIdx) {
+            currentShotIdx = sIdx;
+            renderStoryboardCards();
+            renderSimulator();
+            if (audioEnabled) playDramaticTone();
+        }
+
+        function prevShot() {
+            const ep = dramaData.episodes[currentEpisodeIdx];
+            if (!ep) return;
+            if (currentShotIdx > 0) {
+                currentShotIdx--;
+            } else if (currentEpisodeIdx > 0) {
+                currentEpisodeIdx--;
+                currentShotIdx = dramaData.episodes[currentEpisodeIdx].shots.length - 1;
+                renderEpisodeTabs();
+            }
+            renderStoryboardCards();
+            renderSimulator();
+            if (audioEnabled) playDramaticTone();
+        }
+
+        function nextShot() {
+            const ep = dramaData.episodes[currentEpisodeIdx];
+            if (!ep) return;
+            if (currentShotIdx < ep.shots.length - 1) {
+                currentShotIdx++;
+            } else if (currentEpisodeIdx < dramaData.episodes.length - 1) {
+                currentEpisodeIdx++;
+                currentShotIdx = 0;
+                renderEpisodeTabs();
+            } else {
+                currentShotIdx = 0;
+            }
+            renderStoryboardCards();
+            renderSimulator();
+            if (audioEnabled) playDramaticTone();
+        }
+
+        function togglePlaySim() {
+            if (isPlaying) stopPlaySim();
+            else startPlaySim();
+        }
+
+        function startPlaySim() {
+            isPlaying = true;
+            document.getElementById('playPauseIcon').className = 'fa-solid fa-pause';
+            document.getElementById('playPauseText').textContent = '暫停分鏡預覽';
+            if (playTimer) clearInterval(playTimer);
+            playTimer = setInterval(nextShot, 3500);
+        }
+
+        function stopPlaySim() {
+            isPlaying = false;
+            if (playTimer) clearInterval(playTimer);
+            playTimer = null;
+            document.getElementById('playPauseIcon').className = 'fa-solid fa-play';
+            document.getElementById('playPauseText').textContent = '自動播放分鏡預覽';
+        }
+
+        async function toggleAudioEngine() {
+            audioEnabled = !audioEnabled;
+            const icon = document.getElementById('audioIcon');
+            const label = document.getElementById('audioLabel');
+            if (audioEnabled) {
+                try {
+                    if (window.Tone) {
+                        await Tone.start();
+                        if (!synth) synth = new Tone.Synth().toDestination();
+                        playDramaticTone();
+                    }
+                    icon.className = 'fa-solid fa-volume-high';
+                    label.textContent = '音效: 開啟';
+                    showToast('已開啟劇院音效提示', 'success');
+                } catch (e) {
+                    audioEnabled = false;
+                }
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark';
+                label.textContent = '音效: 靜音';
+            }
+        }
+
+        function playDramaticTone() {
+            if (!audioEnabled || !synth) return;
+            try {
+                const notes = ['C3', 'D#3', 'G3', 'A#3'];
+                synth.triggerAttackRelease(notes[currentShotIdx % notes.length], '8n');
+            } catch (e) {}
+        }
+
+        function updateShot(sIdx, field, val) {
+            const ep = dramaData.episodes[currentEpisodeIdx];
+            if (ep && ep.shots[sIdx]) {
+                ep.shots[sIdx][field] = val;
+                if (sIdx === currentShotIdx) renderSimulator();
+            }
+        }
+
+        function addNewShot() {
+            const ep = dramaData.episodes[currentEpisodeIdx];
+            if (!ep) return;
+            ep.shots.push({
+                id: `shot_${Date.now()}`,
+                shotType: "特寫鏡頭 (ECU)",
+                mood: "✨",
+                themeColor: "purple",
+                visual: "鏡頭快速推近，捕捉角色震驚或決絕的微表情。",
+                speaker: dramaData.characters[0]?.name || "主角",
+                dialogue: "這一刻，命運的齒輪開始轉動！",
+                sfx: "低頻節奏切入"
+            });
+            currentShotIdx = ep.shots.length - 1;
+            renderEpisodeTabs();
+            renderStoryboardCards();
+            renderSimulator();
+            showToast("已新增一個分鏡！", "success");
+        }
+
+        function deleteShot(sIdx) {
+            const ep = dramaData.episodes[currentEpisodeIdx];
+            if (!ep || ep.shots.length <= 1) {
+                showToast("每集至少需保留 1 個分鏡！", "error");
+                return;
+            }
+            ep.shots.splice(sIdx, 1);
+            if (currentShotIdx >= ep.shots.length) currentShotIdx = ep.shots.length - 1;
+            renderEpisodeTabs();
+            renderStoryboardCards();
+            renderSimulator();
+        }
+
         function updateCurrentEpisodeTitle(value) {
             if (dramaData.episodes[currentEpisodeIdx]) {
                 dramaData.episodes[currentEpisodeIdx].title = value;
@@ -1540,24 +987,21 @@ ${recentEpisodes}
 
         function addBlankEpisode() {
             const nextEpNum = dramaData.episodes.length + 1;
-            const newEp = {
+            dramaData.episodes.push({
                 epNumber: nextEpNum,
                 title: `第${nextEpNum}集：全新劇情轉折`,
                 synopsis: `第 ${nextEpNum} 集劇情大綱與結尾懸念卡點設計...`,
-                shots: [
-                    {
-                        id: `shot_${Date.now()}_${nextEpNum}_1`,
-                        shotType: "特寫鏡頭 (ECU)",
-                        mood: "🔥",
-                        themeColor: "purple",
-                        visual: "鏡頭推近主角，眼神堅定，現場氣氛瞬間凝結。",
-                        speaker: dramaData.characters[0]?.name || "主角",
-                        dialogue: "這一局，該輪到我出手了！",
-                        sfx: "低頻重音切入"
-                    }
-                ]
-            };
-            dramaData.episodes.push(newEp);
+                shots: [{
+                    id: `shot_${Date.now()}_${nextEpNum}_1`,
+                    shotType: "特寫鏡頭 (ECU)",
+                    mood: "🔥",
+                    themeColor: "purple",
+                    visual: "鏡頭推近主角，眼神堅定，現場氣氛瞬間凝結。",
+                    speaker: dramaData.characters[0]?.name || "主角",
+                    dialogue: "這一局，該輪到我出手了！",
+                    sfx: "低頻重音切入"
+                }]
+            });
             currentEpisodeIdx = dramaData.episodes.length - 1;
             currentShotIdx = 0;
             renderAll();
@@ -1571,22 +1015,164 @@ ${recentEpisodes}
             }
             const deletedEpNum = dramaData.episodes[currentEpisodeIdx].epNumber;
             dramaData.episodes.splice(currentEpisodeIdx, 1);
-
-            // Re-index episode numbers cleanly
             dramaData.episodes.forEach((ep, idx) => {
                 const newNum = idx + 1;
                 ep.epNumber = newNum;
                 ep.title = ep.title.replace(/^第\d+集/, `第${newNum}集`);
             });
-
-            if (currentEpisodeIdx >= dramaData.episodes.length) {
-                currentEpisodeIdx = dramaData.episodes.length - 1;
-            }
+            if (currentEpisodeIdx >= dramaData.episodes.length) currentEpisodeIdx = dramaData.episodes.length - 1;
             currentShotIdx = 0;
             renderAll();
             showToast(`已刪除原第 ${deletedEpNum} 集並自動重排集數`, "info");
         }
-// ... existing code ... -->
+
+        // ==========================================
+        // SCRIPT GENERATION & EXPORT
+        // ==========================================
+        function buildLocalEpisodesRange(startEp, endEp, genre, protagonist, conflict) {
+            const plotTwists = [
+                "身份危機初現！反派聯手設局陷害",
+                "當眾反轉打臉！神秘底牌震驚全場",
+                "幕後黑手浮出水面，感情線急速升溫",
+                "頂級拍賣會巔峰對決，豪擲千億碾壓",
+                "真相大白！舊怨清算與全新危機降臨"
+            ];
+            const episodes = [];
+            for (let i = startEp; i <= endEp; i++) {
+                const twistTitle = plotTwists[(i - 1) % plotTwists.length];
+                episodes.push({
+                    epNumber: i,
+                    title: `第${i}集：${twistTitle}`,
+                    synopsis: `第 ${i} 集高能推進：圍繞「${conflict.slice(0, 26)}...」展開新一輪交鋒，結尾留下強烈懸念卡點。`,
+                    shots: [
+                        { id: `fb_${Date.now()}_${i}_1`, shotType: "特寫鏡頭 (ECU)", mood: "⚡", themeColor: "crimson", visual: `緊扣「${genre}」氛圍，鏡頭急速推向主角冷冽的雙眼，現場氣氛劍拔弩張。`, speaker: dramaData.characters?.[0]?.name || "主角", dialogue: i === 1 ? "你們真以為，我還是任人宰割的軟柿子嗎？" : `第 ${i} 局才剛剛開始，誰笑到最後還不一定！`, sfx: "重低音衝擊 + 心跳加速" },
+                        { id: `fb_${Date.now()}_${i}_2`, shotType: "中近景 (MCU)", mood: "🔥", themeColor: "amber", visual: "對手一臉得意地步步緊逼，卻沒注意到主角早已佈下天羅地網。", speaker: dramaData.characters?.[1]?.name || "對手", dialogue: "這次我看你還能搬出什麼救兵，乖乖認輸吧！", sfx: "緊張弦樂快速推進" },
+                        { id: `fb_${Date.now()}_${i}_3`, shotType: "仰拍特寫 (Low Angle)", mood: "👑", themeColor: "gold", visual: "關鍵證據與神秘權杖同時亮相，全場燈光聚焦，眾人震驚得鴉雀無聲。", speaker: "神秘助理", dialogue: "全場肅靜！真正的幕後主宰已經親臨現場！", sfx: "史詩級交響樂高潮卡點" }
+                    ]
+                });
+            }
+            return episodes;
+        }
+
+        function generateDramaScript() {
+            const epCount = parseInt(document.getElementById('episodeCount').value, 10) || 5;
+            const protagonist = document.getElementById('protagonistInput').value.trim();
+            const conflict = document.getElementById('conflictInput').value.trim();
+
+            if (!protagonist || !conflict) {
+                showToast("請先填寫主角人設與核心衝突再生成喔！", "error");
+                return;
+            }
+            stopPlaySim();
+
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            loadingOverlay.classList.remove('hidden');
+            loadingOverlay.classList.add('flex');
+
+            setTimeout(() => {
+                dramaData = {
+                    title: `《${selectedGenre}：絕地反擊風暴》`,
+                    genre: selectedGenre,
+                    logline: conflict,
+                    characters: [
+                        { name: "核心主角", role: `${selectedGenre}主角`, desc: protagonist.slice(0, 60) },
+                        { name: "宿命對手", role: "核心反派", desc: "處處刁難主角，最終自食惡果。" }
+                    ],
+                    episodes: buildLocalEpisodesRange(1, epCount, selectedGenre, protagonist, conflict)
+                };
+                currentEpisodeIdx = 0;
+                currentShotIdx = 0;
+                renderAll();
+                loadingOverlay.classList.add('hidden');
+                loadingOverlay.classList.remove('flex');
+                showToast(`✨ 已生成共 ${epCount} 集爆款短劇劇本與分鏡！`, "success");
+            }, 600);
+        }
+
+        function continueDramaEpisodes(extraCount = 5) {
+            const startEp = dramaData.episodes.length + 1;
+            const endEp = dramaData.episodes.length + extraCount;
+            const moreEps = buildLocalEpisodesRange(startEp, endEp, dramaData.genre, dramaData.characters[0]?.desc || "主角", dramaData.logline);
+            dramaData.episodes.push(...moreEps);
+            currentEpisodeIdx = startEp - 1;
+            currentShotIdx = 0;
+            renderAll();
+            showToast(`🔥 已成功續寫第 ${startEp}～${endEp} 集（共 ${dramaData.episodes.length} 集）！`, "success");
+        }
+
+        function loadSampleProject() {
+            stopPlaySim();
+            dramaData = JSON.parse(JSON.stringify(defaultSampleData));
+            selectedGenre = dramaData.genre;
+            currentEpisodeIdx = 0;
+            currentShotIdx = 0;
+            renderAll();
+            showToast("已載入爆款範例《閃婚後，我的外賣員老公竟是全球首富》", "success");
+        }
+
+        function copyStoryboardTable() {
+            const lines = [`劇名：${dramaData.title}`, `類型：${dramaData.genre}`, `賣點：${dramaData.logline}`, ''];
+            dramaData.episodes.forEach(ep => {
+                lines.push(`=== ${ep.title} ===`);
+                lines.push(`大綱：${ep.synopsis}`);
+                ep.shots.forEach((s, i) => {
+                    lines.push(`  [分鏡 ${i + 1}] ${s.shotType} | 畫面：${s.visual} | ${s.speaker}：「${s.dialogue}」 | 音效：${s.sfx}`);
+                });
+                lines.push('');
+            });
+            const text = lines.join('\n');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast("已複製完整分鏡表到剪貼簿！", "success"));
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+                showToast("已複製完整分鏡表到剪貼簿！", "success");
+            }
+        }
+
+        function exportScript(format) {
+            const cleanTitle = (dramaData.title || 'ShortDrama').replace(/[《》\/\\:*?"<>|]/g, '').trim();
+            let content = '';
+            let mime = 'text/plain;charset=utf-8';
+            let ext = 'txt';
+
+            if (format === 'json') {
+                content = JSON.stringify(dramaData, null, 2);
+                mime = 'application/json;charset=utf-8';
+                ext = 'json';
+            } else {
+                const lines = [`劇名：${dramaData.title}`, `類型：${dramaData.genre}`, `賣點：${dramaData.logline}`, ''];
+                dramaData.episodes.forEach(ep => {
+                    lines.push(`=== ${ep.title} ===`);
+                    lines.push(`大綱：${ep.synopsis}`);
+                    ep.shots.forEach((s, i) => {
+                        lines.push(`  ${i + 1}. [${s.shotType}] ${s.visual}`);
+                        lines.push(`     ${s.speaker}：「${s.dialogue}」 (音效：${s.sfx})`);
+                    });
+                    lines.push('');
+                });
+                content = lines.join('\n');
+            }
+
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${cleanTitle}.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast(`已匯出 ${cleanTitle}.${ext}`, "success");
+        }
+
+        // ==========================================
+        // 9:16 CANVAS VIDEO RENDERER
+        // ==========================================
         function toggleRenderRangeInputs() {
             const scope = document.getElementById('renderScopeSelect').value;
             const rangeBox = document.getElementById('renderRangeBox');
@@ -1594,10 +1180,6 @@ ${recentEpisodes}
             if (scope === "episode_range") {
                 rangeBox.classList.remove('hidden');
                 rangeBox.classList.add('grid');
-                const totalEps = dramaData.episodes.length;
-                document.getElementById('renderStartEpInput').max = totalEps;
-                document.getElementById('renderEndEpInput').max = totalEps;
-                document.getElementById('renderEndEpInput').value = Math.min(totalEps, Math.max(1, parseInt(document.getElementById('renderEndEpInput').value, 10) || totalEps));
             } else {
                 rangeBox.classList.add('hidden');
                 rangeBox.classList.remove('grid');
@@ -1607,58 +1189,182 @@ ${recentEpisodes}
         function collectShotsForRender(scope) {
             const currentEp = dramaData.episodes[currentEpisodeIdx];
             if (!currentEp) return [];
-
             if (scope === "current_shot") {
                 const shot = currentEp.shots[currentShotIdx] || currentEp.shots[0];
                 return shot ? [{ epNumber: currentEp.epNumber, epTitle: currentEp.title, shot, shotIndex: currentShotIdx, totalInEp: currentEp.shots.length }] : [];
             }
-
             if (scope === "episode_range") {
                 const totalEps = dramaData.episodes.length;
                 let sEp = Math.max(1, Math.min(totalEps, parseInt(document.getElementById('renderStartEpInput').value, 10) || 1));
                 let eEp = Math.max(1, Math.min(totalEps, parseInt(document.getElementById('renderEndEpInput').value, 10) || totalEps));
                 if (sEp > eEp) [sEp, eEp] = [eEp, sEp];
-
                 const list = [];
                 for (let idx = sEp - 1; idx <= eEp - 1; idx++) {
                     const ep = dramaData.episodes[idx];
-                    if (!ep) continue;
-                    ep.shots.forEach((shot, sIdx) => {
-                        list.push({ epNumber: ep.epNumber, epTitle: ep.title, shot, shotIndex: sIdx, totalInEp: ep.shots.length });
-                    });
+                    if (ep) ep.shots.forEach((shot, sIdx) => list.push({ epNumber: ep.epNumber, epTitle: ep.title, shot, shotIndex: sIdx, totalInEp: ep.shots.length }));
                 }
                 return list;
             }
-
             if (scope === "all_episodes") {
                 const list = [];
-                dramaData.episodes.forEach((ep) => {
-                    ep.shots.forEach((shot, idx) => {
-                        list.push({ epNumber: ep.epNumber, epTitle: ep.title, shot, shotIndex: idx, totalInEp: ep.shots.length });
-                    });
-                });
+                dramaData.episodes.forEach(ep => ep.shots.forEach((shot, idx) => list.push({ epNumber: ep.epNumber, epTitle: ep.title, shot, shotIndex: idx, totalInEp: ep.shots.length })));
                 return list;
             }
-
-            // Default: current_episode
-            return currentEp.shots.map((shot, idx) => ({
-                epNumber: currentEp.epNumber,
-                epTitle: currentEp.title,
-                shot,
-                shotIndex: idx,
-                totalInEp: currentEp.shots.length
-            }));
+            return currentEp.shots.map((shot, idx) => ({ epNumber: currentEp.epNumber, epTitle: currentEp.title, shot, shotIndex: idx, totalInEp: currentEp.shots.length }));
         }
-// ... existing code ... -->
-                renderedVideoBlobUrl = URL.createObjectURL(blob);
-                const cleanTitle = dramaData.title.replace(/[《》\/\\:*?"<>|]/g, '').trim() || 'ShortDrama';
-                const scopeTag = scope === "current_shot"
-                    ? `分鏡${currentShotIdx + 1}`
-                    : scope === "episode_range"
-                        ? `第${document.getElementById('renderStartEpInput').value}-${document.getElementById('renderEndEpInput').value}集`
-                        : scope === "all_episodes"
-                            ? `全劇${dramaData.episodes.length}集`
-                            : `第${dramaData.episodes[currentEpisodeIdx]?.epNumber || 1}集`;
-                const fileName = `${cleanTitle}_${scopeTag}_${width}x${height}.${ext}`;
-                const fileSizeMB = (blob.size / (1024 * 1024)).toFixed(2);
-// ... existing code ... -->
+
+        function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+            const chars = String(text || '').split('');
+            let line = '';
+            let currY = y;
+            for (let n = 0; n < chars.length; n++) {
+                const testLine = line + chars[n];
+                if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+                    ctx.fillText(line, x, currY);
+                    line = chars[n];
+                    currY += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line, x, currY);
+        }
+
+        async function startVideoRenderWorkflow() {
+            if (isRenderingVideo) return;
+            const scope = document.getElementById('renderScopeSelect').value;
+            const res = document.getElementById('renderResSelect').value;
+            const [width, height] = res.split('x').map(Number);
+            const shotsToRender = collectShotsForRender(scope);
+
+            if (!shotsToRender.length) {
+                showToast("沒有可渲染的分鏡資料！", "error");
+                return;
+            }
+
+            stopPlaySim();
+            resetRenderResult();
+            isRenderingVideo = true;
+            cancelRenderRequested = false;
+
+            const btn = document.getElementById('renderVideoBtn');
+            btn.disabled = true;
+            document.getElementById('renderProgressBox').classList.remove('hidden');
+            document.getElementById('recBadgeLabel').textContent = `REC ${width}×${height}`;
+
+            const canvas = document.getElementById('videoRenderCanvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+
+            const stream = canvas.captureStream(30);
+            const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+            const chunks = [];
+            activeMediaRecorder = new MediaRecorder(stream, { mimeType });
+            activeMediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+            const renderDonePromise = new Promise((resolve) => {
+                activeMediaRecorder.onstop = resolve;
+            });
+
+            activeMediaRecorder.start();
+
+            const fps = 30;
+            const framesPerShot = 75; // 2.5s per shot
+            const totalFrames = shotsToRender.length * framesPerShot;
+            const colorMap = {
+                crimson: ['#4c0519', '#09090b'],
+                amber: ['#451a03', '#09090b'],
+                purple: ['#3b0764', '#09090b'],
+                gold: ['#422006', '#09090b'],
+                pink: ['#500724', '#09090b']
+            };
+
+            let frameCounter = 0;
+            for (let i = 0; i < shotsToRender.length; i++) {
+                if (cancelRenderRequested) break;
+                const item = shotsToRender[i];
+                const colors = colorMap[item.shot.themeColor] || colorMap.purple;
+
+                for (let f = 0; f < framesPerShot; f++) {
+                    if (cancelRenderRequested) break;
+
+                    const grad = ctx.createLinearGradient(0, 0, width, height);
+                    grad.addColorStop(0, colors[0]);
+                    grad.addColorStop(1, colors[1]);
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, width, height);
+
+                    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+                    ctx.font = `bold ${Math.round(width * 0.032)}px sans-serif`;
+                    ctx.fillText(`第 ${item.epNumber} 集 · ${item.shot.shotType}`, width * 0.08, height * 0.08);
+
+                    ctx.font = `${Math.round(width * 0.14)}px sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.fillText(item.shot.mood || '🎬', width * 0.5, height * 0.36);
+
+                    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+                    ctx.font = `${Math.round(width * 0.035)}px sans-serif`;
+                    wrapCanvasText(ctx, item.shot.visual, width * 0.5, height * 0.46, width * 0.82, Math.round(width * 0.052));
+
+                    ctx.fillStyle = '#f59e0b';
+                    ctx.font = `bold ${Math.round(width * 0.038)}px sans-serif`;
+                    ctx.fillText(item.shot.speaker, width * 0.5, height * 0.72);
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = `bold ${Math.round(width * 0.044)}px sans-serif`;
+                    wrapCanvasText(ctx, `「${item.shot.dialogue}」`, width * 0.5, height * 0.78, width * 0.84, Math.round(width * 0.062));
+                    ctx.textAlign = 'left';
+
+                    frameCounter++;
+                    const pct = Math.min(100, Math.round((frameCounter / totalFrames) * 100));
+                    document.getElementById('renderProgressBar').style.width = `${pct}%`;
+                    document.getElementById('renderPercentText').textContent = `${pct}%`;
+                    document.getElementById('renderStatusText').textContent = `合成第 ${item.epNumber} 集分鏡 ${item.shotIndex + 1}/${item.totalInEp}...`;
+
+                    await new Promise(r => setTimeout(r, 1000 / fps));
+                }
+            }
+
+            if (activeMediaRecorder && activeMediaRecorder.state !== 'inactive') {
+                activeMediaRecorder.stop();
+            }
+            await renderDonePromise;
+
+            btn.disabled = false;
+            isRenderingVideo = false;
+            document.getElementById('renderProgressBox').classList.add('hidden');
+
+            if (cancelRenderRequested) {
+                showToast("已取消影片渲染", "info");
+                return;
+            }
+
+            const blob = new Blob(chunks, { type: 'video/webm' });
+            renderedVideoBlobUrl = URL.createObjectURL(blob);
+            const cleanTitle = (dramaData.title || 'ShortDrama').replace(/[《》\/\\:*?"<>|]/g, '').trim();
+            const fileName = `${cleanTitle}_${width}x${height}.webm`;
+            const fileSizeMB = (blob.size / (1024 * 1024)).toFixed(2);
+
+            const dlLink = document.getElementById('downloadVideoLink');
+            dlLink.href = renderedVideoBlobUrl;
+            dlLink.download = fileName;
+            document.getElementById('renderOutputSummary').textContent = `已合成 ${shotsToRender.length} 個分鏡（約 ${fileSizeMB} MB）`;
+            document.getElementById('renderDownloadBox').classList.remove('hidden');
+            showToast("🎬 9:16 影片渲染完成，可以點擊下載！", "success");
+        }
+
+        function cancelVideoRender() {
+            cancelRenderRequested = true;
+        }
+
+        function resetRenderResult() {
+            if (renderedVideoBlobUrl) {
+                URL.revokeObjectURL(renderedVideoBlobUrl);
+                renderedVideoBlobUrl = null;
+            }
+            document.getElementById('renderDownloadBox').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

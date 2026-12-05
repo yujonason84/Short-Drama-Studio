@@ -72,10 +72,10 @@
                             AI 短劇製作與劇本生成工作室
                         </h1>
                         <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-600/20 text-rose-300 border border-rose-500/40">
-                            紅果爆款引擎
+                            紅果精緻人物引擎
                         </span>
                     </div>
-                    <p class="text-xs text-gray-400">紅果風格直屏人物短劇 × 動態運鏡、嘴型同步與戲劇音效合成</p>
+                    <p class="text-xs text-gray-400">紅果風格直屏人物短劇 × 精緻國漫立繪、動態運鏡與戲劇音效合成</p>
                 </div>
             </div>
 
@@ -202,7 +202,7 @@
                     <div class="flex items-center gap-2">
                         <span class="w-2 h-5 rounded-full bg-rose-500"></span>
                         <h2 class="text-base font-bold text-white">分鏡腳本編輯器</h2>
-                        <span id="totalEpisodesBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">共 3 集</span>
+                        <span id="totalEpisodesBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">共 2 集</span>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5">
                         <button type="button" onclick="continueDramaEpisodes(5)" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/25 to-rose-500/25 hover:opacity-90 text-amber-300 border border-amber-500/40 text-xs font-bold transition">+ 續寫 5 集</button>
@@ -246,12 +246,10 @@
                 </button>
             </div>
 
-            <!-- Live 9:16 Canvas Stage (Identical engine to final exported video!) -->
             <div class="relative w-[300px] sm:w-[320px] aspect-[9/16] rounded-[2.25rem] border-[6px] border-studio-700 bg-black shadow-[0_0_50px_rgba(225,29,72,0.28)] overflow-hidden select-none">
                 <canvas id="simCharacterCanvas" width="540" height="960" class="w-full h-full block"></canvas>
             </div>
 
-            <!-- Playback Controls -->
             <div class="w-full max-w-[320px] mt-4 bg-studio-900/90 border border-white/10 rounded-2xl p-3 flex flex-col gap-2.5">
                 <div class="flex items-center justify-between gap-2">
                     <button type="button" onclick="prevShot()" class="w-10 h-10 rounded-xl bg-studio-800 hover:bg-studio-700 text-gray-200 flex items-center justify-center transition" title="上一鏡">
@@ -272,7 +270,6 @@
                 </div>
             </div>
 
-            <!-- 9:16 Video Render Card -->
             <div id="videoRenderPanel" class="w-full max-w-[320px] mt-3 bg-studio-900/95 border border-rose-500/30 rounded-2xl p-3.5 flex flex-col gap-3 shadow-lg">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-white flex items-center gap-1.5">
@@ -308,7 +305,7 @@
                     </div>
                     <div>
                         <label for="renderEndEpInput" class="block text-[10px] text-gray-400 mb-0.5">結束集數</label>
-                        <input type="number" id="renderEndEpInput" min="1" max="30" value="3" class="w-full rounded-lg bg-studio-800 border border-white/10 text-gray-100 text-[11px] px-2 py-1 outline-none">
+                        <input type="number" id="renderEndEpInput" min="1" max="30" value="2" class="w-full rounded-lg bg-studio-800 border border-white/10 text-gray-100 text-[11px] px-2 py-1 outline-none">
                     </div>
                 </div>
 
@@ -362,7 +359,7 @@
                 <div class="absolute inset-0 flex items-center justify-center text-xl">🎬</div>
             </div>
             <h3 class="text-lg font-bold text-white mb-1.5">紅果短劇引擎編排中...</h3>
-            <p class="text-xs text-gray-400 leading-relaxed">正在生成黃金 3 秒鉤子、人物表情動作與分鏡字幕...</p>
+            <p class="text-xs text-gray-400 leading-relaxed">正在生成黃金 3 秒鉤子、精緻人物立繪與分鏡字幕...</p>
         </div>
     </div>
 
@@ -498,7 +495,7 @@
         }
 
         // ==========================================
-        // 紅果短劇風格 9:16 人物 + 電影光影繪製引擎
+        // 精緻國漫／紅果短劇人物立繪繪製引擎
         // ==========================================
         function findCharacterProfile(speakerName) {
             const chars = dramaData.characters || [];
@@ -508,169 +505,341 @@
             return { name: speakerName || '主角', gender: isFemale ? 'female' : 'male', outfit: isFemale ? 'gown' : 'ceo_suit' };
         }
 
-        function drawActorOnCanvas(ctx, actor, x, y, scale, mood, isSpeaking, progress) {
+        function drawRefinedActor(ctx, actor, x, y, scale, mood, isSpeaking, progress) {
             ctx.save();
-            const breathe = Math.sin(progress * Math.PI * 2) * 3;
+            const breathe = Math.sin(progress * Math.PI * 2) * 2.5;
             ctx.translate(x, y + breathe);
             ctx.scale(scale, scale);
-            if (!isSpeaking) ctx.globalAlpha = 0.65;
+            if (!isSpeaking) ctx.globalAlpha = 0.62;
 
             const isFemale = actor.gender === 'female';
-            const outfitColors = {
-                ceo_suit: { coat: '#0f172a', shirt: '#f8fafc', accent: '#f59e0b' },
-                delivery: { coat: '#eab308', shirt: '#18181b', accent: '#38bdf8' },
-                gown: { coat: '#fff1f2', shirt: '#fce7f3', accent: '#e11d48' },
-                villain: { coat: '#450a0a', shirt: '#1f2937', accent: '#ef4444' },
-                ancient: { coat: '#312e81', shirt: '#e0e7ff', accent: '#c084fc' }
+            const outfits = {
+                ceo_suit: { coat1: '#1e293b', coat2: '#090d16', shirt: '#f8fafc', tie: '#d97706', trim: '#fbbf24' },
+                delivery: { coat1: '#facc15', coat2: '#ca8a04', shirt: '#18181b', tie: '#0284c7', trim: '#38bdf8' },
+                gown:     { coat1: '#fff1f2', coat2: '#e2e8f0', shirt: '#ffe4e6', tie: '#e11d48', trim: '#fda4af' },
+                villain:  { coat1: '#7f1d1d', coat2: '#2a0606', shirt: '#18181b', tie: '#dc2626', trim: '#f87171' },
+                ancient:  { coat1: '#312e81', coat2: '#1e1b4b', shirt: '#e0e7ff', tie: '#a855f7', trim: '#fde047' }
             };
-            const palette = outfitColors[actor.outfit] || outfitColors.ceo_suit;
+            const pal = outfits[actor.outfit] || outfits.ceo_suit;
 
-            if (isSpeaking) {
-                const aura = ctx.createRadialGradient(0, -90, 10, 0, -90, 165);
-                aura.addColorStop(0, 'rgba(244, 63, 94, 0.32)');
-                aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
-                ctx.fillStyle = aura;
-                ctx.beginPath();
-                ctx.arc(0, -90, 165, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            // Shoulders & Suit/Gown
-            ctx.fillStyle = palette.coat;
-            ctx.beginPath();
-            ctx.moveTo(-82, 140);
-            ctx.quadraticCurveTo(-86, -10, -34, -25);
-            ctx.lineTo(34, -25);
-            ctx.quadraticCurveTo(86, -10, 82, 140);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.fillStyle = palette.shirt;
-            ctx.beginPath();
-            ctx.moveTo(-24, -25);
-            ctx.lineTo(0, isFemale ? 35 : 58);
-            ctx.lineTo(24, -25);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.fillStyle = palette.accent;
+            // Back hair layer for female (flowing long silk hair)
             if (isFemale) {
+                const hGrad = ctx.createLinearGradient(0, -145, 0, 85);
+                hGrad.addColorStop(0, '#18181b');
+                hGrad.addColorStop(0.6, '#27272a');
+                hGrad.addColorStop(1, '#09090b');
+                ctx.fillStyle = hGrad;
                 ctx.beginPath();
-                ctx.arc(0, 15, 5.5, 0, Math.PI * 2);
-                ctx.fill();
-            } else {
-                ctx.beginPath();
-                ctx.moveTo(-5, -18); ctx.lineTo(5, -18);
-                ctx.lineTo(7, 36); ctx.lineTo(0, 48); ctx.lineTo(-7, 36);
+                ctx.moveTo(-48, -110);
+                ctx.bezierCurveTo(-74, -40, -78, 30, -64, 95);
+                ctx.quadraticCurveTo(0, 110, 64, 95);
+                ctx.bezierCurveTo(78, 30, 74, -40, 48, -110);
                 ctx.closePath();
                 ctx.fill();
             }
 
-            // Neck
-            ctx.fillStyle = '#f3d2c1';
-            ctx.fillRect(-15, -52, 30, 32);
+            // Shoulders & Tailored Costume
+            const coatGrad = ctx.createLinearGradient(-80, -30, 80, 150);
+            coatGrad.addColorStop(0, pal.coat1);
+            coatGrad.addColorStop(1, pal.coat2);
+            ctx.fillStyle = coatGrad;
 
-            if (isFemale) {
-                ctx.fillStyle = '#1c1917';
-                ctx.beginPath();
-                ctx.ellipse(0, -82, 54, 64, 0, 0, Math.PI * 2);
-                ctx.fill();
+            ctx.save();
+            if (isSpeaking) {
+                ctx.shadowColor = 'rgba(251, 191, 36, 0.35)';
+                ctx.shadowBlur = 18;
             }
-
-            // Head
-            ctx.fillStyle = '#fde2d2';
             ctx.beginPath();
-            ctx.ellipse(0, -92, 42, 50, 0, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Hair
-            ctx.fillStyle = actor.outfit === 'villain' ? '#292524' : '#18181b';
-            ctx.beginPath();
-            ctx.arc(0, -106, 44, Math.PI, 0);
-            if (isFemale) {
-                ctx.quadraticCurveTo(44, -75, 34, -65);
-                ctx.quadraticCurveTo(10, -100, -10, -96);
-                ctx.quadraticCurveTo(-36, -85, -42, -62);
+            if (isFemale && actor.outfit === 'gown') {
+                // Off-shoulder satin evening gown
+                ctx.moveTo(-82, 145);
+                ctx.bezierCurveTo(-78, 45, -62, 10, -45, 4);
+                ctx.quadraticCurveTo(0, 22, 45, 4);
+                ctx.bezierCurveTo(62, 10, 78, 45, 82, 145);
             } else {
-                ctx.lineTo(42, -88);
-                ctx.quadraticCurveTo(18, -112, -8, -96);
-                ctx.quadraticCurveTo(-30, -110, -44, -85);
+                // Sharp tailored shoulders
+                ctx.moveTo(-92, 145);
+                ctx.bezierCurveTo(-90, 20, -66, -15, -34, -26);
+                ctx.lineTo(34, -26);
+                ctx.bezierCurveTo(66, -15, 90, 20, 92, 145);
             }
             ctx.closePath();
             ctx.fill();
+            ctx.restore();
 
-            // Blinking animation
+            // Costume Details: Lapels / Shirt / Necklace / Hanfu Collar
+            if (isFemale && actor.outfit === 'gown') {
+                // Exposed graceful collarbones & shoulders
+                const skinBody = ctx.createLinearGradient(0, -35, 0, 25);
+                skinBody.addColorStop(0, '#fbd5c0');
+                skinBody.addColorStop(1, '#f3bfa6');
+                ctx.fillStyle = skinBody;
+                ctx.beginPath();
+                ctx.moveTo(-50, 8);
+                ctx.bezierCurveTo(-45, -14, -22, -26, -13, -30);
+                ctx.lineTo(13, -30);
+                ctx.bezierCurveTo(22, -26, 45, -14, 50, 8);
+                ctx.quadraticCurveTo(0, 24, -50, 8);
+                ctx.closePath();
+                ctx.fill();
+
+                // Diamond Necklace
+                ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.arc(0, -12, 22, 0.15 * Math.PI, 0.85 * Math.PI);
+                ctx.stroke();
+                ctx.fillStyle = '#e0f2fe';
+                ctx.beginPath();
+                ctx.moveTo(0, 6); ctx.lineTo(4, 12); ctx.lineTo(0, 18); ctx.lineTo(-4, 12); ctx.closePath();
+                ctx.fill();
+            } else if (actor.outfit === 'ancient') {
+                // Cross-collar Hanfu
+                ctx.fillStyle = pal.shirt;
+                ctx.beginPath();
+                ctx.moveTo(-30, -26); ctx.lineTo(16, 42); ctx.lineTo(-26, 42); ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = pal.trim;
+                ctx.lineWidth = 3.5;
+                ctx.beginPath();
+                ctx.moveTo(-30, -26); ctx.lineTo(24, 54);
+                ctx.moveTo(30, -26); ctx.lineTo(-10, 32);
+                ctx.stroke();
+            } else {
+                // Shirt V-front
+                ctx.fillStyle = pal.shirt;
+                ctx.beginPath();
+                ctx.moveTo(-26, -26);
+                ctx.lineTo(0, 56);
+                ctx.lineTo(26, -26);
+                ctx.closePath();
+                ctx.fill();
+
+                // Suit Lapels
+                ctx.fillStyle = pal.coat2;
+                ctx.beginPath();
+                ctx.moveTo(-26, -26); ctx.lineTo(-42, 4); ctx.lineTo(-28, 12); ctx.lineTo(0, 58); ctx.closePath();
+                ctx.moveTo(26, -26); ctx.lineTo(42, 4); ctx.lineTo(28, 12); ctx.lineTo(0, 58); ctx.closePath();
+                ctx.fill();
+
+                // Silk Tie & Gold Clip
+                ctx.fillStyle = pal.tie;
+                ctx.beginPath();
+                ctx.moveTo(-6, -22); ctx.lineTo(6, -22);
+                ctx.lineTo(4, -12); ctx.lineTo(8, 36); ctx.lineTo(0, 50); ctx.lineTo(-8, 36); ctx.lineTo(-4, -12);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = pal.trim;
+                ctx.fillRect(-5, 14, 10, 3);
+            }
+
+            // Neck & Cast Shadow
+            const neckGrad = ctx.createLinearGradient(0, -56, 0, -20);
+            neckGrad.addColorStop(0, '#e2a88e');
+            neckGrad.addColorStop(0.45, '#fbd5c0');
+            neckGrad.addColorStop(1, '#f3bfa6');
+            ctx.fillStyle = neckGrad;
+            ctx.beginPath();
+            ctx.moveTo(-14, -56);
+            ctx.lineTo(14, -56);
+            ctx.lineTo(16, -22);
+            ctx.quadraticCurveTo(0, -15, -16, -22);
+            ctx.closePath();
+            ctx.fill();
+
+            // Ears & Earrings
+            ctx.fillStyle = '#f3bfa6';
+            ctx.beginPath();
+            ctx.ellipse(-40, -86, 6, 12, -0.15, 0, Math.PI * 2);
+            ctx.ellipse(40, -86, 6, 12, 0.15, 0, Math.PI * 2);
+            ctx.fill();
+            if (isFemale) {
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.arc(-41, -72, 3, 0, Math.PI * 2);
+                ctx.arc(41, -72, 3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Sculpted Manhua Jawline & Face
+            const faceGrad = ctx.createRadialGradient(-8, -98, 6, 0, -90, 56);
+            faceGrad.addColorStop(0, '#ffede2');
+            faceGrad.addColorStop(0.75, '#fbd5c0');
+            faceGrad.addColorStop(1, '#eab196');
+            ctx.fillStyle = faceGrad;
+            ctx.beginPath();
+            ctx.moveTo(-39, -108);
+            ctx.bezierCurveTo(-41, -84, -34, -64, -18, -50);
+            ctx.quadraticCurveTo(0, -39, 18, -50);
+            ctx.bezierCurveTo(34, -64, 41, -84, 39, -108);
+            ctx.bezierCurveTo(39, -138, -39, -138, -39, -108);
+            ctx.closePath();
+            ctx.fill();
+
+            // Soft Cheek Blush
+            const blushL = ctx.createRadialGradient(-22, -78, 1, -22, -78, 14);
+            blushL.addColorStop(0, isFemale ? 'rgba(244, 114, 182, 0.32)' : 'rgba(234, 88, 12, 0.14)');
+            blushL.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = blushL;
+            ctx.fillRect(-36, -92, 28, 28);
+
+            const blushR = ctx.createRadialGradient(22, -78, 1, 22, -78, 14);
+            blushR.addColorStop(0, isFemale ? 'rgba(244, 114, 182, 0.32)' : 'rgba(234, 88, 12, 0.14)');
+            blushR.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = blushR;
+            ctx.fillRect(8, -92, 28, 28);
+
+            // Nose Bridge Highlight & Subtle Shadow
+            ctx.strokeStyle = 'rgba(180, 100, 75, 0.45)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(1, -88);
+            ctx.lineTo(3, -74);
+            ctx.lineTo(-1, -72);
+            ctx.stroke();
+
+            // Exquisite Manhua Eyes
+            const eyeColor = actor.outfit === 'villain' ? '#991b1b' : (isFemale ? '#4f46e5' : '#334155');
             const blinkPhase = (progress * 3) % 1;
             const isBlinking = blinkPhase > 0.94;
             const angry = /💔|😡|🔥|⚡/.test(mood || '');
             const happy = /💍|🥂|💘|😏/.test(mood || '');
 
-            ctx.strokeStyle = '#18181b';
-            ctx.lineWidth = 3;
+            [-1, 1].forEach(side => {
+                const ex = side * 16.5;
+                const ey = -90;
+
+                // Eyebrows
+                ctx.strokeStyle = '#18181b';
+                ctx.lineWidth = isFemale ? 2.2 : 3.2;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                if (angry) {
+                    ctx.moveTo(ex - side * 11, ey - 16);
+                    ctx.lineTo(ex + side * 9, ey - 10);
+                } else {
+                    ctx.moveTo(ex - side * 11, ey - 13);
+                    ctx.quadraticCurveTo(ex, ey - 17, ex + side * 10, ey - 12);
+                }
+                ctx.stroke();
+
+                if (isBlinking) {
+                    ctx.strokeStyle = '#18181b';
+                    ctx.lineWidth = 2.4;
+                    ctx.beginPath();
+                    ctx.moveTo(ex - 9, ey);
+                    ctx.quadraticCurveTo(ex, ey + 3, ex + 9, ey);
+                    ctx.stroke();
+                } else {
+                    // Double Eyelid Crease
+                    ctx.strokeStyle = 'rgba(140, 75, 55, 0.45)';
+                    ctx.lineWidth = 1.1;
+                    ctx.beginPath();
+                    ctx.moveTo(ex - 9, ey - 6);
+                    ctx.quadraticCurveTo(ex, ey - 10, ex + 9, ey - 5);
+                    ctx.stroke();
+
+                    // Sclera
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.moveTo(ex - 10, ey);
+                    ctx.quadraticCurveTo(ex, ey - 8, ex + 10, ey);
+                    ctx.quadraticCurveTo(ex, ey + 7, ex - 10, ey);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Iris Gradient
+                    const irisGrad = ctx.createRadialGradient(ex, ey - 1, 1, ex, ey, 6.5);
+                    irisGrad.addColorStop(0, '#09090b');
+                    irisGrad.addColorStop(0.55, eyeColor);
+                    irisGrad.addColorStop(1, '#09090b');
+                    ctx.fillStyle = irisGrad;
+                    ctx.beginPath();
+                    ctx.arc(ex, ey, 5.8, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Dual Specular Catchlights
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(ex - 2, ey - 2.2, 2.0, 0, Math.PI * 2);
+                    ctx.arc(ex + 2.2, ey + 1.8, 0.9, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Tapered Upper Lash Line
+                    ctx.strokeStyle = '#09090b';
+                    ctx.lineWidth = isFemale ? 3.0 : 2.6;
+                    ctx.beginPath();
+                    ctx.moveTo(ex - side * 10, ey + 1);
+                    ctx.quadraticCurveTo(ex, ey - 8.5, ex + side * 12, ey - (isFemale ? 2.5 : 0.5));
+                    ctx.stroke();
+                }
+            });
+
+            // Expressive Lips & Lip-sync Animation
+            const talkOpen = isSpeaking ? Math.abs(Math.sin(progress * Math.PI * 10)) * 4.5 : 0;
+            ctx.strokeStyle = isFemale ? '#be185d' : '#9a3412';
+            ctx.lineWidth = 2.0;
+            if (isSpeaking && talkOpen > 1.4) {
+                ctx.fillStyle = '#881337';
+                ctx.beginPath();
+                ctx.ellipse(0, -61, 6.5, talkOpen, 0, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                ctx.beginPath();
+                if (happy) ctx.arc(0, -65, 8, 0.12 * Math.PI, 0.88 * Math.PI);
+                else if (angry) { ctx.moveTo(-8, -59); ctx.quadraticCurveTo(0, -65, 8, -59); }
+                else { ctx.moveTo(-7, -61); ctx.quadraticCurveTo(0, -59, 7, -61); }
+                ctx.stroke();
+            }
+
+            // Layered Front Hair + Gloss Highlight
+            const frontHair = ctx.createLinearGradient(0, -148, 0, -75);
+            frontHair.addColorStop(0, actor.outfit === 'villain' ? '#292524' : '#18181b');
+            frontHair.addColorStop(1, '#09090b');
+            ctx.fillStyle = frontHair;
+
+            ctx.beginPath();
+            ctx.moveTo(-43, -104);
+            ctx.bezierCurveTo(-46, -142, 46, -142, 43, -104);
+            if (isFemale) {
+                ctx.lineTo(44, -74);
+                ctx.quadraticCurveTo(32, -98, 22, -106);
+                ctx.quadraticCurveTo(8, -94, -2, -108);
+                ctx.quadraticCurveTo(-18, -94, -30, -102);
+                ctx.quadraticCurveTo(-38, -86, -44, -72);
+            } else {
+                ctx.lineTo(42, -92);
+                ctx.quadraticCurveTo(28, -112, 14, -95);
+                ctx.quadraticCurveTo(2, -118, -10, -94);
+                ctx.quadraticCurveTo(-24, -116, -34, -96);
+                ctx.lineTo(-43, -92);
+            }
+            ctx.closePath();
+            ctx.fill();
+
+            // Silk Hair Gloss Arc
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+            ctx.lineWidth = 3.5;
             ctx.lineCap = 'round';
             ctx.beginPath();
-            if (angry) {
-                ctx.moveTo(-24, -106); ctx.lineTo(-8, -100);
-                ctx.moveTo(24, -106); ctx.lineTo(8, -100);
-            } else {
-                ctx.moveTo(-24, -104); ctx.lineTo(-8, -106);
-                ctx.moveTo(24, -104); ctx.lineTo(8, -106);
-            }
+            ctx.arc(0, -108, 30, 1.18 * Math.PI, 1.82 * Math.PI);
             ctx.stroke();
 
-            if (isBlinking) {
-                ctx.beginPath();
-                ctx.moveTo(-20, -92); ctx.lineTo(-10, -92);
-                ctx.moveTo(10, -92); ctx.lineTo(20, -92);
-                ctx.stroke();
-            } else {
-                ctx.fillStyle = '#18181b';
-                ctx.beginPath();
-                ctx.ellipse(-15, -92, 4.5, 5.5, 0, 0, Math.PI * 2);
-                ctx.ellipse(15, -92, 4.5, 5.5, 0, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#ffffff';
-                ctx.beginPath();
-                ctx.arc(-16.5, -94, 1.6, 0, Math.PI * 2);
-                ctx.arc(13.5, -94, 1.6, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            // Animated speaking mouth
-            const talkOpen = isSpeaking ? Math.abs(Math.sin(progress * Math.PI * 10)) * 5 : 0;
-            ctx.strokeStyle = isFemale ? '#be185d' : '#7c2d12';
-            ctx.fillStyle = '#7f1d1d';
-            ctx.lineWidth = 2.4;
-            if (isSpeaking && talkOpen > 1.5) {
-                ctx.beginPath();
-                ctx.ellipse(0, -64, 7, talkOpen, 0, 0, Math.PI * 2);
-                ctx.fill();
-            } else {
-                ctx.beginPath();
-                if (happy) ctx.arc(0, -68, 9, 0.1 * Math.PI, 0.9 * Math.PI);
-                else if (angry) { ctx.moveTo(-9, -62); ctx.quadraticCurveTo(0, -68, 9, -62); }
-                else { ctx.moveTo(-8, -64); ctx.lineTo(8, -64); }
-                ctx.stroke();
+            // Ancient Hairpin / Crown Accessory
+            if (actor.outfit === 'ancient') {
+                ctx.fillStyle = '#fbbf24';
+                if (isFemale) {
+                    ctx.fillRect(-32, -134, 64, 3);
+                    ctx.beginPath(); ctx.arc(32, -132, 4, 0, Math.PI * 2); ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.moveTo(-12, -134); ctx.lineTo(12, -134); ctx.lineTo(8, -148); ctx.lineTo(-8, -148);
+                    ctx.closePath();
+                    ctx.fill();
+                }
             }
 
             ctx.restore();
-        }
-
-        function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-            const chars = String(text || '').split('');
-            let line = '';
-            let currY = y;
-            for (let n = 0; n < chars.length; n++) {
-                const testLine = line + chars[n];
-                if (ctx.measureText(testLine).width > maxWidth && n > 0) {
-                    ctx.fillText(line, x, currY);
-                    line = chars[n];
-                    currY += lineHeight;
-                } else {
-                    line = testLine;
-                }
-            }
-            ctx.fillText(line, x, currY);
         }
 
         function drawHongguoFrame(ctx, width, height, epNumber, shot, shotIdx, totalInEp, progress) {
@@ -683,19 +852,18 @@
             };
             const colors = colorMap[shot.themeColor] || colorMap.crimson;
 
-            // 1. Cinematic Background + Ken Burns subtle zoom
             const grad = ctx.createLinearGradient(0, 0, width, height);
             grad.addColorStop(0, colors[0]);
             grad.addColorStop(1, colors[1]);
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, width, height);
 
-            // Luxury Bokeh Lights (宴會/都市夜景光斑)
+            // Luxury Bokeh & Floating Golden Dust Motes
             const bokeh = [
-                { bx: 0.15, by: 0.18, r: 0.06, c: 'rgba(251, 191, 36, 0.14)' },
-                { bx: 0.85, by: 0.24, r: 0.09, c: 'rgba(244, 63, 94, 0.14)' },
-                { bx: 0.25, by: 0.42, r: 0.04, c: 'rgba(255, 255, 255, 0.10)' },
-                { bx: 0.78, by: 0.48, r: 0.07, c: 'rgba(251, 191, 36, 0.12)' }
+                { bx: 0.14, by: 0.18, r: 0.06, c: 'rgba(251, 191, 36, 0.16)' },
+                { bx: 0.86, by: 0.24, r: 0.09, c: 'rgba(244, 63, 94, 0.16)' },
+                { bx: 0.24, by: 0.42, r: 0.04, c: 'rgba(255, 255, 255, 0.10)' },
+                { bx: 0.78, by: 0.48, r: 0.07, c: 'rgba(251, 191, 36, 0.14)' }
             ];
             bokeh.forEach((b, i) => {
                 const drift = Math.sin(progress * Math.PI * 2 + i) * 6;
@@ -705,7 +873,6 @@
                 ctx.fill();
             });
 
-            // 2. Dramatic Speed Lines on High Tension Shots
             if (/💔|🔥|⚡|😡/.test(shot.mood || '')) {
                 ctx.save();
                 ctx.strokeStyle = 'rgba(255,255,255,0.06)';
@@ -720,7 +887,6 @@
                 ctx.restore();
             }
 
-            // 3. Actors with Ken Burns Zoom
             const zoom = 1 + progress * 0.07;
             const speakerActor = findCharacterProfile(shot.speaker);
             const otherActor = (dramaData.characters || []).find(c => c.name !== speakerActor.name) || { name: '對手', gender: 'male', outfit: 'villain' };
@@ -728,26 +894,26 @@
             const baseScale = (width / 360) * zoom;
 
             if (sType.includes('全景') || sType.includes('WS')) {
-                drawActorOnCanvas(ctx, otherActor, width * 0.27, height * 0.54, baseScale * 0.85, '', false, progress);
-                drawActorOnCanvas(ctx, speakerActor, width * 0.71, height * 0.52, baseScale * 0.95, shot.mood, true, progress);
+                drawRefinedActor(ctx, otherActor, width * 0.27, height * 0.55, baseScale * 0.85, '', false, progress);
+                drawRefinedActor(ctx, speakerActor, width * 0.71, height * 0.53, baseScale * 0.95, shot.mood, true, progress);
             } else if (sType.includes('過肩') || sType.includes('OTS')) {
-                drawActorOnCanvas(ctx, otherActor, width * 0.21, height * 0.64, baseScale * 1.15, '', false, progress);
-                drawActorOnCanvas(ctx, speakerActor, width * 0.62, height * 0.52, baseScale * 1.1, shot.mood, true, progress);
+                drawRefinedActor(ctx, otherActor, width * 0.21, height * 0.65, baseScale * 1.15, '', false, progress);
+                drawRefinedActor(ctx, speakerActor, width * 0.62, height * 0.53, baseScale * 1.1, shot.mood, true, progress);
             } else if (sType.includes('特寫') || sType.includes('ECU') || sType.includes('CU')) {
-                drawActorOnCanvas(ctx, speakerActor, width * 0.5, height * 0.57, baseScale * 1.42, shot.mood, true, progress);
+                drawRefinedActor(ctx, speakerActor, width * 0.5, height * 0.58, baseScale * 1.42, shot.mood, true, progress);
             } else {
-                drawActorOnCanvas(ctx, speakerActor, width * 0.5, height * 0.53, baseScale * 1.15, shot.mood, true, progress);
+                drawRefinedActor(ctx, speakerActor, width * 0.5, height * 0.54, baseScale * 1.15, shot.mood, true, progress);
             }
 
-            // 4. Bottom Dark Gradient Scrim for 紅果 Subtitles
+            // Bottom Dark Gradient Scrim
             const scrim = ctx.createLinearGradient(0, height * 0.58, 0, height);
             scrim.addColorStop(0, 'rgba(0,0,0,0)');
-            scrim.addColorStop(0.45, 'rgba(0,0,0,0.65)');
-            scrim.addColorStop(1, 'rgba(0,0,0,0.92)');
+            scrim.addColorStop(0.45, 'rgba(0,0,0,0.68)');
+            scrim.addColorStop(1, 'rgba(0,0,0,0.94)');
             ctx.fillStyle = scrim;
             ctx.fillRect(0, height * 0.58, width, height * 0.42);
 
-            // 5. Top 紅果 Badges
+            // Top 紅果 Badges
             ctx.fillStyle = '#e11d48';
             ctx.beginPath();
             ctx.roundRect(width * 0.05, height * 0.05, width * 0.22, height * 0.036, 999);
@@ -765,7 +931,7 @@
             ctx.textAlign = 'left';
             ctx.fillText(`第${epNumber}集 · ${shot.shotType}`, width * 0.32, height * 0.075);
 
-            // 6. Hook Impact Stamp (爆點花字)
+            // Hook Stamp
             const hookText = shot.hookTag || (shot.mood === '👑' ? '身份曝光！' : shot.mood === '🔥' ? '霸氣反擊！' : '');
             if (hookText) {
                 ctx.save();
@@ -781,7 +947,7 @@
                 ctx.restore();
             }
 
-            // 7. 紅果 Speaker Badge & Bold Stroked Subtitles
+            // Speaker Badge & Bold Stroked Subtitles
             ctx.textAlign = 'center';
             const speakerW = Math.max(width * 0.22, ctx.measureText(shot.speaker).width + width * 0.08);
             ctx.fillStyle = '#f59e0b';
@@ -793,7 +959,6 @@
             ctx.font = `900 ${Math.round(width * 0.032)}px sans-serif`;
             ctx.fillText(shot.speaker, width * 0.5, height * 0.717);
 
-            // Bold Subtitle with Black Outline
             ctx.font = `900 ${Math.round(width * 0.048)}px sans-serif`;
             ctx.strokeStyle = '#000000';
             ctx.lineWidth = Math.max(4, width * 0.011);
@@ -817,7 +982,6 @@
                 ctx.fillText(l, width * 0.5, ly);
             });
 
-            // 8. Bottom Drama Title & Progress Line
             ctx.textAlign = 'left';
             ctx.fillStyle = 'rgba(255,255,255,0.75)';
             ctx.font = `600 ${Math.round(width * 0.026)}px sans-serif`;
@@ -845,9 +1009,6 @@
             previewAnimRaf = requestAnimationFrame(loop);
         }
 
-        // ==========================================
-        // RENDER UI FUNCTIONS
-        // ==========================================
         function renderAll() {
             document.getElementById('dramaTitleInput').value = dramaData.title || '';
             document.getElementById('dramaLoglineInput').value = dramaData.logline || '';
@@ -1255,7 +1416,6 @@
             canvas.height = height;
             const ctx = canvas.getContext('2d');
 
-            // Combine Video Stream + Dramatic Web Audio Track
             const videoStream = canvas.captureStream(30);
             let combinedStream = videoStream;
             let audioCtx = null;
@@ -1274,7 +1434,6 @@
                     osc.start();
                     combinedStream = new MediaStream([...videoStream.getVideoTracks(), ...dest.stream.getAudioTracks()]);
                     window._renderAudioOsc = osc;
-                    window._renderAudioGain = gain;
                 }
             } catch (e) {}
 
